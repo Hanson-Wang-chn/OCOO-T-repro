@@ -31,8 +31,9 @@ real_de.csv
 
 # Redundant stdout and runtime state
 /runs/**/pipeline.log
-# The complete third-round event log is tracked as events.jsonl.gz.
+# The complete third- and fifth-round event logs are tracked as events.jsonl.gz.
 /runs/repro3_main/events.jsonl
+/runs/repro5_main/events.jsonl
 /runs/**/*.pid
 /logs/**/*.pid
 /runs/**/*.lock
