@@ -1,0 +1,76 @@
+{
+  "tag": "refine_00",
+  "guidance": 1.05,
+  "cfg_min": 0.0,
+  "cfg_max": 1.0,
+  "clamp": true,
+  "cap": null,
+  "metrics": {
+    "PDCorr": 0.4204364418362578,
+    "MSE": 0.008841823041439056,
+    "MAE": 0.06323412464310725,
+    "PDS_L1": 0.8386111111111112,
+    "PDS_L2": 0.8508333333333332,
+    "PDS_cos": 0.7877777777777778,
+    "DEOver": 0.268142110061061,
+    "DEPrec": 0.2434242787595536,
+    "DirAgr": 0.8354762195187975
+  },
+  "raw_metrics": {
+    "PDCorr": 0.42059272254506747,
+    "MSE": 0.008842900141219918,
+    "MAE": 0.06324198190122843,
+    "PDS_L1": 0.8394444444444443,
+    "PDS_L2": 0.8522222222222221,
+    "PDS_cos": 0.7863888888888888
+  },
+  "score": 1.2461771825769985,
+  "cache_provenance": {
+    "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro5_main/calibration/refine_00",
+    "raw_unclamped": true,
+    "split": "validation",
+    "files": {
+      "prediction.npy": "a4ad084b9d9c086fd489c04237860f6f66e5df4c68ce3bd700afbc0e670143c3",
+      "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+      "generation_state.json": "81271043bdf8110baf5e60626517e3eb33cde34a1e8a8c2d3624c907252f3c85"
+    }
+  },
+  "clamp0_selection_score": 1.159173608097696,
+  "checkpoint": "/home/dataset-assist-0/whs/ocoo-t/runs/repro5_main/best_generation.pt",
+  "checkpoint_sha256": "0215840a576a30b5f401d71d7994c70d442a9b65544c81e463a534aed6fd6439",
+  "step": 39130,
+  "weights": "ema_0.9996",
+  "data_dir": "data/processed",
+  "noise_std": 0.75,
+  "sampling_steps": 50,
+  "seed": 4242,
+  "batch_size": 32,
+  "formal_guidance_policy": "literal_dual_cfg_positive_scale",
+  "source_sha256": {
+    "/home/dataset-assist-0/whs/ocoo-t/scripts/calibrate.py": "94f4cadfff63539591a54ac19b761487713eb62625198549240e6650379e35d1",
+    "src/ocoot/model.py": "766e3f89d61c2296121d32fd26fb56589c020c912a84a2f08a2ba01d771fc5ee",
+    "src/ocoot/flow.py": "d4518079ac692923f365e526aa0c5a8451850e6c92cb9479a88a498811caedd1",
+    "src/ocoot/evaluate.py": "f547f0bc95c5d90c7a16c8fa1da202af5bac0253ae0d985cc7fb7ec0db860f5e",
+    "src/ocoot/data.py": "fb813441832e0f18795e424cda9e93c5fcce92b4b93830ad7c9bfe26ce209b9b",
+    "src/ocoot/postprocess.py": "edfc9e67358398994733d4d28a8862012e9d7beb9fbd3af74c12754bfe4e8a19",
+    "src/ocoot/runtime.py": "dd0b7a5e89c20c021f48689022ec38a0c859abecfe42e1af92fb9876cc15cb6a",
+    "environment.lock.txt": "7103c117f4350d827625e3ff8312834d439593e8eb3d06bc08c1fc83c86a8c18"
+  },
+  "conditional_reference_tag": "screen_00",
+  "note": "Selected on full validation from registered floors 0 and 0.05. All validation checks passed: True. The paper does not specify a zero floor.",
+  "mse_weight": 10.0,
+  "zero_floor": 0.05,
+  "selection_score": 1.157758952162608,
+  "postprocess_selection": {
+    "plan_path": "/home/dataset-assist-0/whs/ocoo-t/configs/repro5_postprocess.json",
+    "plan_sha256": "49ec1c18ba26eb7585defc8be50c159513914169ed144b622fd6cdf9e33cd58e",
+    "review_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro5_main/calibration/postprocessing/review.json",
+    "review_sha256": "24c60fa93e3f7094f5d97f30eb8bff3bb136d23540d642cdcb6d295d8b408ad1",
+    "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro5_main/calibration/postprocessing/refine_00_floor_0p05/metrics/summary.json",
+    "candidate_metrics_sha256": "bc7fed1fe79be83c044063e713a1492944313fb6ee4fdecbb225349b32c9b443",
+    "selector_sha256": "6d37ef94783301e4c8515ca754928c7afa3555a230bc13b3fbb2a2bfc956c040",
+    "module_sha256": "edfc9e67358398994733d4d28a8862012e9d7beb9fbd3af74c12754bfe4e8a19",
+    "base_results_sha256": "abafdf1a6bfc859090d89ba6d5ef32eca08cfe260b577c4cb88edcf4f717eab2",
+    "calibration_config_sha256": "a766f25455c478051278b5d66a7ad659a70d3c2efee49290d73188ffb7853641"
+  }
+}
