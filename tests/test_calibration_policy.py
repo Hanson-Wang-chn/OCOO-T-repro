@@ -121,3 +121,36 @@ def test_calibration_keeps_conditional_reference_out_of_formal_selection(
             assert record['clamp0_selection_score']==pytest.approx(record['score'] - mse_weight * record['metrics']['MSE'])
     if conditional_score==.99:
         assert next(r['score'] for r in records if r['guidance'] is None)>selected['score']
+
+
+def test_round6_configs_and_four_refinement_selection(calibration):
+    import yaml
+    from ocoot.model import ModelConfig
+    from ocoot.postprocess import DEFAULT_THRESHOLDS
+
+    root = Path(__file__).resolve().parents[1]
+    cfg = yaml.safe_load((root / 'configs/repro6_main.yaml').read_text())
+    plan = json.loads((root / 'configs/repro6_postprocess.json').read_text())
+    model_cfg = ModelConfig(**cfg['model'])
+    assert model_cfg.pert_projection == 'separate'
+    assert model_cfg.pert_drop == pytest.approx(0.15)
+    assert model_cfg.proj_drop == pytest.approx(0.15)
+    assert model_cfg.attn_drop == pytest.approx(0.1)
+    assert model_cfg.time_scale == pytest.approx(100.0)
+    assert model_cfg.value_input_init == 'kaiming'
+    assert model_cfg.condition_dropout_mode == 'balanced_3mode'
+    assert plan['quality_thresholds'] == DEFAULT_THRESHOLDS
+    assert plan['allow_validation_shortfall'] is False
+    assert plan['calibration']['refine_top'] == 4
+
+    def candidate(guidance, low, high, pdcorr, mse):
+        return {'guidance': guidance, 'cfg_min': low, 'cfg_max': high,
+                'metrics': {'PDCorr': pdcorr, 'MSE': mse, 'PDS_L1': .8, 'PDS_L2': .8, 'PDS_cos': .8}}
+
+    best = candidate(1.05, 0.0, 1.0, .45, .009)
+    runner = candidate(1.15, 0.0, 1.0, .44, .009)
+    low_mse = candidate(0.90, 0.05, 0.85, .39, .006)
+    alt_win = candidate(1.05, 0.05, 0.90, .43, .0085)
+    other = candidate(1.05, 0.10, 0.90, .40, .0085)
+    selected = calibration['choose_refinements']([other, low_mse, runner, alt_win, best], 4, 10)
+    assert selected == [best, low_mse, alt_win, runner]

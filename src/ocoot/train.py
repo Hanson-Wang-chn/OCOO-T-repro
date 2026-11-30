@@ -503,7 +503,7 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
     save()
     if not primary:
         return
-    with ema_parameters(model,ema):atomic_save({'config':config,'model':model.state_dict(),'step':step,'criterion':'final_ema_0.9996'},run/'final_ema.pt')
+    with ema_parameters(model,ema):atomic_save({'config':config,'model':model.state_dict(),'step':step,'criterion':'final_ema_0.9996','weights':'ema_0.9996'},run/'final_ema.pt')
     finished_tmp=run/'finished.json.tmp'
     finished_tmp.write_text(json.dumps({'time':timestamp(),'step':step,'epoch':step/steps_per_epoch,'planned_epochs':tr['epochs'],
                                                 'stopped_early':step<total_steps,'early_reference_epoch':early_reference_epoch,

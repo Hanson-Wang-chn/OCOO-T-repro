@@ -41,13 +41,14 @@ class ModelConfig:
     pert_projection: str = "shared"  # Unspecified in paper; default preserves original runs.
     prediction_space: str = "v"  # Eq.5 main model; Eq.6 x-prediction is an explicit ablation.
     prediction_eps: float = 1e-5  # Numerical guard for Eq.6; inactive on the 50-step sampling grid.
-    value_input_init: str = "xavier"  # Unspecified; fan_in changes only the scalar input weight scale.
+    value_input_init: str = "xavier"  # Unspecified; xavier, fan_in, or PyTorch default kaiming.
     drop_batch_with_cell: bool = True  # Unspecified; preserve the original combined-drop default.
     position_scale: float = 1.0
     gene_proj_init_scale: float = 1.0
     null_condition_init: str = "zero"
     attn_drop: float = 0.0
     proj_drop: float = 0.0
+    pert_drop: float = 0.0
     dropout_layer_policy: str = "jit_middle"
     condition_dropout_mode: str = "independent"
     drop_cell_only_prob: float = 0.08
@@ -103,7 +104,7 @@ class Attention(nn.Module):
 # SwiGLU 门控前馈网络：SiLU(u) 与并行投影 v逐元素相乘。
 # param_matched 模式按 2/3 缩减隐藏宽度，使参数量接近参数匹配实现。
 class SwiGLU(nn.Module):
-    def __init__(self, dim, ratio, convention):
+    def __init__(self, dim, ratio, convention, drop=0.0):
         super().__init__()
         if convention not in ('param_matched', 'literal'):
             raise ValueError('swiglu_convention must be param_matched or literal')
@@ -111,10 +112,11 @@ class SwiGLU(nn.Module):
         hidden = int(dim * ratio * (2 / 3 if convention == "param_matched" else 1))
         self.up = nn.Linear(dim, 2 * hidden)
         self.down = nn.Linear(hidden, dim)
+        self.ffn_dropout = nn.Dropout(drop)
 
     def forward(self, x):
         a, b = self.up(x).chunk(2, dim=-1)
-        return self.down(F.silu(a) * b)
+        return self.down(self.ffn_dropout(F.silu(a) * b))
 
 
 # AdaLN 调制：先缩放后平移；scale 加 1 可以保留初始恒等缩放。
@@ -129,7 +131,7 @@ class Block(nn.Module):
         self.norm1 = RMSNorm(cfg.dim)
         self.norm2 = RMSNorm(cfg.dim)
         self.attn = Attention(cfg.dim, cfg.heads, attn_drop, proj_drop)
-        self.ffn = SwiGLU(cfg.dim, cfg.mlp_ratio, cfg.swiglu_convention)
+        self.ffn = SwiGLU(cfg.dim, cfg.mlp_ratio, cfg.swiglu_convention, proj_drop)
         self.ada = nn.Sequential(nn.SiLU(), nn.Linear(cfg.dim, 6 * cfg.dim))
 
     def forward(self, x, condition):
@@ -148,12 +150,12 @@ class OCOOT(nn.Module):
             raise ValueError('prediction_space must be v or x')
         if not 0 < cfg.prediction_eps < 1:
             raise ValueError('prediction_eps must lie in (0,1)')
-        if cfg.value_input_init not in ('xavier', 'fan_in'):
-            raise ValueError('value_input_init must be xavier or fan_in')
+        if cfg.value_input_init not in ('xavier', 'fan_in', 'kaiming'):
+            raise ValueError('value_input_init must be xavier, fan_in, or kaiming')
         if cfg.null_condition_init not in ('zero', 'training_mean'):
             raise ValueError('null_condition_init must be zero or training_mean')
-        if not (0 <= cfg.attn_drop < 1 and 0 <= cfg.proj_drop < 1):
-            raise ValueError('Attention and projection dropout probabilities must lie in [0,1)')
+        if not (0 <= cfg.attn_drop < 1 and 0 <= cfg.proj_drop < 1 and 0 <= cfg.pert_drop < 1):
+            raise ValueError('Attention, projection, and perturbation dropout probabilities must lie in [0,1)')
         if cfg.dropout_layer_policy not in ('jit_middle', 'all'):
             raise ValueError('dropout_layer_policy must be jit_middle or all')
         if cfg.condition_dropout_mode not in ('independent', 'balanced_3mode'):
@@ -238,6 +240,9 @@ class OCOOT(nn.Module):
             factor = math.sqrt((layer.in_features + layer.out_features) / (6 * layer.in_features))
             with torch.no_grad():
                 layer.weight.mul_(factor)
+        elif self.cfg.value_input_init == 'kaiming':
+            # Standard PyTorch Linear(1, hidden) default: weight and bias ~ U(-1, 1).
+            self.value[0].reset_parameters()
 
     # 构造每个基因的静态向量：投影后的蛋白质先验加缺失基因身份向量。
     def gene_table(self, projection=None):
@@ -264,7 +269,15 @@ class OCOOT(nn.Module):
         """Return velocity for both network prediction spaces (paper Eqs.5/6)."""
         # table 同时用于静态基因特征和扰动特征；pert_proj 可选择独立投影。
         table = self.gene_table()
-        p = (table if self.pert_proj is None else self.gene_table(self.pert_proj))[pert]
+        if self.pert_proj is None:
+            p = table[pert]
+            if self.training and self.cfg.pert_drop > 0:
+                p = F.dropout(p, p=self.cfg.pert_drop, training=True)
+        elif self.training and self.cfg.pert_drop > 0:
+            pert_esm = F.dropout(self.esm[pert], p=self.cfg.pert_drop, training=True)
+            p = self.pert_proj(pert_esm) + self.missing_identity(pert) * self.missing[pert, None]
+        else:
+            p = self.gene_table(self.pert_proj)[pert]
         c = self.cell(cell)
         batch_embedding = self.batch(batch) if self.batch is not None else None
         if batch_embedding is not None and self.cfg.drop_batch_with_cell:
@@ -287,16 +300,17 @@ class OCOOT(nn.Module):
         c = torch.where(drop_cell[:, None], self.null_cell.to(c.dtype), c)
         if batch_embedding is not None and not self.cfg.drop_batch_with_cell:
             c = c + batch_embedding
-        # cond 汇总连续时间、扰动和细胞/batch 条件，驱动所有 AdaLN 调制。
-        cond = self.time(sincos(t * self.cfg.time_scale, self.cfg.time_dim)) + p + c
+        # cond 汇总连续时间、扰动和细胞/batch 条件，在 float32 累加避免 BF16 精度截断。
+        time_embedding = self.time(sincos(t * self.cfg.time_scale, self.cfg.time_dim))
+        cond = time_embedding.float() + p.float() + c.float()
         # 每个基因 token 组合当前表达值、静态基因 embedding 和位置编码。
         x = self.value(z[..., None]) + table[self.gene_indices][None] + self.position[None]
         # 在指定层插入 context，并逐块计算；训练时可对 block 使用梯度检查点。
         for i, block in enumerate(self.blocks):
             if i == self.cfg.context_start:
                 # context token 保留可学习位置，并叠加当前样本的扰动和细胞条件。
-                context = self.context_pos + (p + c)[:, None]
-                x = torch.cat([context.expand(len(z), -1, -1), x], dim=1)
+                context = self.context_pos.float() + (p.float() + c.float())[:, None]
+                x = torch.cat([context.expand(len(z), -1, -1).to(x.dtype), x], dim=1)
             if self.cfg.grad_checkpoint and self.training:
                 # 检查点会在反向传播时重算前向，从而降低训练显存占用。
                 x = checkpoint(block, x, cond, use_reentrant=False)

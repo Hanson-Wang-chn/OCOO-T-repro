@@ -128,6 +128,8 @@ def test_ema_health_warmup_and_validation_diagnostics(tmp_path, monkeypatch, min
     denoise = torch.load(tmp_path / 'best_denoise.pt', map_location='cpu', weights_only=False)
     assert denoise['weights'] == 'ema_0.9996'
     if finished:
+        final_ema = torch.load(tmp_path / 'final_ema.pt', map_location='cpu', weights_only=False)
+        assert final_ema['weights'] == 'ema_0.9996'
         assert calls == [('diagnostic_raw_epoch_001', .85), ('validation_epoch_001', .85),
                          ('validation_unguided_epoch_001', None)]
         assert [row['diagnostic_only'] for row in rows if row['event'] in
