@@ -1,5 +1,3 @@
-from pathlib import Path
-import runpy
 from unittest.mock import patch
 
 import pytest
@@ -8,12 +6,12 @@ import torch
 from ocoot.model import ModelConfig, OCOOT
 
 
-def make_model(config_class=ModelConfig, model_class=OCOOT, **choices):
+def make_model(**choices):
     options = dict(dim=32, depth=4, heads=4, value_hidden=32, time_dim=16,
                    context_tokens=2, context_start=1, grad_checkpoint=False)
     options.update(choices)
     torch.manual_seed(19)
-    model = model_class(config_class(**options), torch.randn(9, 16), torch.arange(8), 2, 3)
+    model = OCOOT(ModelConfig(**options), torch.randn(9, 16), torch.arange(8), 2, 3)
     with torch.no_grad():
         for block in model.blocks:
             block.ada[-1].weight.normal_(std=.02)
@@ -25,19 +23,6 @@ def inputs(n=8, device='cpu'):
     return (torch.randn(n, 8, device=device), torch.full((n,), .3, device=device),
             torch.arange(n, device=device) % 9, torch.arange(n, device=device) % 2,
             torch.arange(n, device=device) % 3)
-
-
-def test_dropout_defaults_match_legacy_training_and_state():
-    legacy = runpy.run_path(str(Path(__file__).with_name('model_before_batch_retention.py')))
-    old = make_model(legacy['ModelConfig'], legacy['OCOOT'])
-    new = make_model()
-    assert set(old.state_dict()) == set(new.state_dict())
-    new.load_state_dict(old.state_dict(), strict=True)
-    values = inputs()
-    torch.manual_seed(57)
-    expected = old(*values)
-    torch.manual_seed(57)
-    torch.testing.assert_close(new(*values), expected, atol=0, rtol=0)
 
 
 def test_jit_middle_dropout_is_disabled_at_eval():

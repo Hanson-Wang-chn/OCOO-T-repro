@@ -7,8 +7,15 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 .DS_Store
+.venv/
+build/
+dist/
 
-# Checkpoints, generated expression arrays, embeddings, and source datasets
+# Local data, checkpoints and experiment output
+/runs/
+/data/processed/
+/data/raw/download.lock
+/data/raw/hgnc_complete_set.tsv
 *.pt
 *.pth
 *.ckpt
@@ -22,23 +29,5 @@ __pycache__/
 *.zst
 *.pkl
 !/data/raw/replogle_real_selected_genes.pkl
-/data/raw/hgnc_complete_set.tsv
 *.csv.gz
-
-# Per-gene DE intermediates. Keep per-perturbation scores and reports.
-pred_de.csv
-real_de.csv
-
-# Redundant stdout and runtime state
-/runs/**/pipeline.log
-# The complete third-, fifth-, and sixth-round event logs are tracked as events.jsonl.gz.
-/runs/repro3_main/events.jsonl
-/runs/repro5_main/events.jsonl
-/runs/repro6_main/events.jsonl
-/runs/**/*.pid
-/logs/**/*.pid
-/runs/**/*.lock
-/logs/**/*.lock
-/logs/readme_pending.json
 *.tmp
-*.copying

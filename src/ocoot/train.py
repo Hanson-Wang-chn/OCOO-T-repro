@@ -17,7 +17,7 @@ from .data import BenchmarkData
 from .distributed import TrainingRanks, microbatch_shard
 from .flow import flow_batch
 from .postprocess import selection_score
-from .runtime import DualEMA, atomic_save, exclusive_run, log_event, readme_event, timestamp, update_readme_live
+from .runtime import DualEMA, atomic_save, exclusive_run, log_event, log_note, timestamp
 
 
 @contextlib.contextmanager
@@ -34,12 +34,6 @@ def ema_parameters(model, ema, ranks=None):
     finally:
         with torch.no_grad():
             for n,p in model.named_parameters():p.copy_(saved[n])
-
-
-# 将关键训练指标格式化为 README 实时状态。
-def update_live_status(run_dir, event):
-    update_readme_live(f'实时训练：`{run_dir}`，epoch **{event["epoch"]:.3f}**，优化步 **{event["step"]}**，'
-                       f'loss **{event["loss"]:.5f}**，约 **{event["cells_per_sec"]:.1f} cells/s**，更新于 {event["time"]}。')
 
 
 @torch.no_grad()
@@ -254,7 +248,7 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
         if benchmarking:
             print(json.dumps(event),flush=True)
         else:
-            readme_event(f'启动/续训 `{run}`，从 step {step} 接续，{ranks.size} 卡、每卡 microbatch={micro}、'
+            log_note(run, f'启动/续训 `{run}`，从 step {step} 接续，{ranks.size} 卡、每卡 microbatch={micro}、'
                          f'各卡累积 {accumulation_by_rank} 次、全局 batch={effective}，完整配置 `{saved_config}`。')
             log_event(run/'events.jsonl',event)
     last_log=time.monotonic();losses=[];log_cells=0
@@ -301,7 +295,7 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
                 if primary:
                     log_event(run/'events.jsonl',{'event':'diagnostic_generation','epoch':epoch_number,'step':step,
                                                  'weights':'raw_diagnostic','diagnostic_only':True,**diagnostic})
-                    readme_event(f'`{run}` 第 {epoch_number} 轮原始权重诊断（非 EMA 正式结果、非测试）：PDCorr={diagnostic["PDCorr"]:.4f}，PDS_L2={diagnostic["PDS_L2"]:.4f}，MSE={diagnostic["MSE"]:.5f}。仅用于尽早发现条件学习问题，不参与正式最佳模型选择。')
+                    log_note(run, f'`{run}` 第 {epoch_number} 轮原始权重诊断（非 EMA 正式结果、非测试）：PDCorr={diagnostic["PDCorr"]:.4f}，PDS_L2={diagnostic["PDS_L2"]:.4f}，MSE={diagnostic["MSE"]:.5f}。仅用于尽早发现条件学习问题，不参与正式最佳模型选择。')
                 last_log=time.monotonic();losses=[];log_cells=0
             if tr.get('val_generation_epochs') and (epoch_number)%tr['val_generation_epochs']==0:
                 from .evaluate import generate,official_metrics
@@ -337,7 +331,7 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
                     log_event(run/'events.jsonl',{'event':'validation_generation','epoch':epoch_number,'step':step,
                                                   'selection_score':score,**metrics})
                     weight_label='EMA=0.9996' if use_ema else '原始权重诊断'
-                    readme_event(f'`{run}` 第 {epoch_number} 轮验证生成（{weight_label}，每扰动最多 {tr["val_generation_cap"]} 细胞，50 步）：PDCorr={metrics["PDCorr"]:.4f}，MSE={metrics["MSE"]:.5f}，PDS_L2={metrics["PDS_L2"]:.4f}。这是验证结果，非测试结果。')
+                    log_note(run, f'`{run}` 第 {epoch_number} 轮验证生成（{weight_label}，每扰动最多 {tr["val_generation_cap"]} 细胞，50 步）：PDCorr={metrics["PDCorr"]:.4f}，MSE={metrics["MSE"]:.5f}，PDS_L2={metrics["PDS_L2"]:.4f}。这是验证结果，非测试结果。')
                 last_log=time.monotonic();losses=[];log_cells=0
             if unguided_due(epoch_number):
                 from .evaluate import generate, official_metrics
@@ -351,7 +345,7 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
                         metrics = official_metrics(data, eval_idx, pred, unguided_out / 'metrics')
                         log_event(run/'events.jsonl', {'event':'validation_unguided','epoch':epoch_number,'step':step,
                                   'weights':'ema_0.9996','cap':16,'diagnostic_only':True,**metrics})
-                        readme_event(f'`{run}` 第 {epoch_number} 轮无引导验证，PDCorr={metrics["PDCorr"]:.4f}，'
+                        log_note(run, f'`{run}` 第 {epoch_number} 轮无引导验证，PDCorr={metrics["PDCorr"]:.4f}，'
                                      f'PDS_L2={metrics["PDS_L2"]:.4f}，MSE={metrics["MSE"]:.5f}。')
                 model.train()
                 last_log=time.monotonic();losses=[];log_cells=0
@@ -366,12 +360,12 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
 
     if not benchmarking and pending_generation_epoch is not None:
         if primary:
-            readme_event(f'`{run}` 恢复第 {pending_generation_epoch} 轮尚未完成的生成评估；已完成的生成批次直接复用。')
+            log_note(run, f'`{run}` 恢复第 {pending_generation_epoch} 轮尚未完成的生成评估；已完成的生成批次直接复用。')
         epoch_generations(pending_generation_epoch)
     while step<total_steps:
         if not benchmarking and step%steps_per_epoch==0 and converged(step//steps_per_epoch):
             if primary:
-                readme_event(f'`{run}` 恢复时已满足验证收敛规则，保存最终 EMA 后结束。')
+                log_note(run, f'`{run}` 恢复时已满足验证收敛规则，保存最终 EMA 后结束。')
             break
         epoch=step//steps_per_epoch
         perm=np.random.default_rng(config['seed']+10007*epoch).permutation(indices)
@@ -433,7 +427,7 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
                 elapsed=time.monotonic()-last_log
                 event={'event':'train','epoch':step/steps_per_epoch,'step':step,'loss':float(np.mean(losses)), 'lr':lr,
                        'cells_per_sec':log_cells/elapsed,'grad_norm':grad_norm.item(),'peak_gpu_GB':torch.cuda.max_memory_allocated()/1e9,'time':timestamp(),**execution}
-                log_event(run/'events.jsonl',event);update_live_status(run,event)
+                log_event(run/'events.jsonl',event)
                 losses=[];log_cells=0;last_log=time.monotonic()
 # 每个完整 epoch 或固定验证间隔触发验证。
             epoch_end=step%steps_per_epoch==0
@@ -474,7 +468,7 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
                                   'ema_endpoint_mse':ema_val['endpoint_mse'],
                                   'ema_to_raw_gap':relative_gap, 'ema_health_min_step':ema_health_min_step,
                                   'max_relative_gap':max_ema_endpoint_relative_gap})
-                        readme_event(f'`{run}` 的 EMA 去噪误差触发健康阈值，已在 step {step} 保存完整断点并暂停。')
+                        log_note(run, f'`{run}` 的 EMA 去噪误差触发健康阈值，已在 step {step} 保存完整断点并暂停。')
                     return
             formal_due=(tr.get('val_generation_epochs') and (epoch+1)%tr['val_generation_epochs']==0)
 # 到达诊断或正式采样轮次时先保存 pending_generation_epoch，再采样。
@@ -486,17 +480,17 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
             elif step%tr['checkpoint_steps']==0 or epoch_end or stopping or step in preserve_steps:
                 save()
             if primary and epoch_end:
-                readme_event(f'`{run}` 完成第 {epoch+1}/{tr["epochs"]} 轮，已保存优化器、双 EMA、随机状态检查点；验证 EMA endpoint MSE={ema_val["endpoint_mse"]:.5f}。',
+                log_note(run, f'`{run}` 完成第 {epoch+1}/{tr["epochs"]} 轮，已保存优化器、双 EMA、随机状态检查点；验证 EMA endpoint MSE={ema_val["endpoint_mse"]:.5f}。',
                              important=(epoch+1)%5==0 or epoch+1==tr['epochs'])
             if stopping:
                 if primary:
-                    readme_event(f'`{run}` 收到停止信号，完成当前优化步 {step} 后安全保存。')
+                    log_note(run, f'`{run}` 收到停止信号，完成当前优化步 {step} 后安全保存。')
                 return
 # 按验证主分数的连续无改善轮数判断收敛；warmup 阶段不会触发。
         # Explicit validation-based early stopping; never stops during warmup.
         if not benchmarking and converged(epoch+1):
             if primary:
-                readme_event(f'`{run}` 验证生成指标连续 {tr["early_stop_patience_epochs"]} 轮无改善，按预设验证收敛规则停止。')
+                log_note(run, f'`{run}` 验证生成指标连续 {tr["early_stop_patience_epochs"]} 轮无改善，按预设验证收敛规则停止。')
             break
     if benchmarking:
         raise ValueError('Too few optimizer steps remaining for the requested benchmark')
@@ -509,5 +503,5 @@ def _train_locked(config, resume, ranks, local_micro_batch, benchmark_steps, pre
                                                 'stopped_early':step<total_steps,'early_reference_epoch':early_reference_epoch,
                                                 'best_validation_generation':best_generation if np.isfinite(best_generation) else None},indent=2))
     finished_tmp.replace(run/'finished.json')
-    readme_event(f'`{run}` 训练结束（{step/steps_per_epoch:.2f} 轮），保存最终 EMA；后续采样与评估以独立结果文件为准。')
+    log_note(run, f'`{run}` 训练结束（{step/steps_per_epoch:.2f} 轮），保存最终 EMA；后续采样与评估以独立结果文件为准。')
 

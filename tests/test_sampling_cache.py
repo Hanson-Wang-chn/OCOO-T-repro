@@ -13,7 +13,6 @@ def test_sampling_keeps_raw_values_and_resumes_without_recomputation(tmp_path,mo
         calls.append(kwargs['seed'])
         return torch.tensor([-1.,0.,2.],device=p.device).repeat(len(p),1)
     monkeypatch.setattr(evaluation,'sample',fake_sample)
-    monkeypatch.setattr(evaluation,'update_readme_live',lambda message:None)
     data=SimpleNamespace(x=np.zeros((4,3)),meta={key:np.zeros(4,dtype=np.int64) for key in ['pert','cell','batch']})
     model=SimpleNamespace(eval=lambda:None);indices=np.arange(4)
     result=evaluation.generate(model,data,indices,tmp_path,batch_size=2,clamp=True)
@@ -53,7 +52,6 @@ def test_distributed_generation_preserves_batch_seeds_order_and_completed_prefix
 
     monkeypatch.setattr(torch.Tensor, 'cuda', lambda self: self)
     monkeypatch.setattr(evaluation, 'sample', fake_sample)
-    monkeypatch.setattr(evaluation, 'update_readme_live', lambda message: None)
     indices = np.arange(13)
     data = SimpleNamespace(x=np.empty((len(indices), 2)),
                            meta={key: indices for key in ('pert', 'cell', 'batch')})

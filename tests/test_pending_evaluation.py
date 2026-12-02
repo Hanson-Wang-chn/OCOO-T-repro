@@ -37,9 +37,7 @@ class MemoryData:
 @pytest.mark.parametrize('epochs',[1,2])
 def test_resume_pending_generation(tmp_path,monkeypatch,epochs):
     monkeypatch.setattr(trainer,'BenchmarkData',MemoryData)
-    monkeypatch.setattr(trainer,'readme_event',lambda *a,**k:None)
-    monkeypatch.setattr(trainer,'update_live_status',lambda *a,**k:None)
-    monkeypatch.setattr(evaluation,'update_readme_live',lambda *a,**k:None)
+    monkeypatch.setattr(trainer,'log_note',lambda *a,**k:None)
     config={'seed':42,'data_dir':'memory','run_dir':str(tmp_path),
             'model':{'dim':16,'depth':2,'heads':2,'value_hidden':16,'time_dim':8,
                      'context_tokens':2,'context_start':1,'grad_checkpoint':False,
@@ -98,8 +96,7 @@ def test_resume_pending_generation(tmp_path,monkeypatch,epochs):
 @pytest.mark.parametrize('min_step,finished', [(12000, True), (2, False)])
 def test_ema_health_warmup_and_validation_diagnostics(tmp_path, monkeypatch, min_step, finished):
     monkeypatch.setattr(trainer, 'BenchmarkData', MemoryData)
-    monkeypatch.setattr(trainer, 'readme_event', lambda *args, **kwargs: None)
-    monkeypatch.setattr(trainer, 'update_live_status', lambda *args, **kwargs: None)
+    monkeypatch.setattr(trainer, 'log_note', lambda *args, **kwargs: None)
     endpoints = iter([.1, .2, .1, .2])
     monkeypatch.setattr(trainer, 'validate', lambda *args: {'endpoint_mse': next(endpoints)})
     calls = []

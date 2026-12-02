@@ -94,7 +94,7 @@ def test_calibration_keeps_conditional_reference_out_of_formal_selection(
     monkeypatch.setitem(module,'BenchmarkData',Data)
     monkeypatch.setitem(module,'generate',generate)
     monkeypatch.setitem(module,'official_metrics',metrics)
-    monkeypatch.setitem(module,'readme_event',lambda *a,**kw:None)
+    monkeypatch.setitem(module,'log_note',lambda *a,**kw:None)
     monkeypatch.setattr(sys,'argv',['calibrate.py','--checkpoint',str(checkpoint),'--outdir',str(out),
                                   '--scales','.5,1,1.5','--mse-weight',str(mse_weight)])
     main()

@@ -3,7 +3,7 @@
 Full validation freezes the evaluation configuration and records quality
 shortfalls. The final report compares the measured test scores with the paper.
 """
-# 第三轮全量复现的总控入口：在同一个 run_dir 中按顺序完成全量训练、
+# 全量复现的总控入口：在同一个 run_dir 中按顺序完成全量训练、
 # 仅用验证集校准采样参数、完整验证与质量门控、正式测试和报告。
 # 各阶段均可根据已落盘的完成标记/产物续跑；验证不达门槛时默认停止在测试前，
 # 避免把未通过检查的配置直接用于正式测试，也不把测试集用于调参。
@@ -18,7 +18,7 @@ import sys
 import time
 import yaml
 from ocoot.postprocess import DEFAULT_THRESHOLDS,allow_validation_shortfall,quality_checks
-from ocoot.runtime import file_sha256,gpu_command,log_event,readme_event,timestamp,exclusive_run
+from ocoot.runtime import file_sha256,gpu_command,log_event,log_note,timestamp,exclusive_run
 
 
 def training_lock_held(run):
@@ -156,7 +156,7 @@ def main():
                     review_file=postprocessing/'review.json'
                     if not review_file.exists() or json.loads(review_file.read_text()).get('selected') is not None:raise
                     state('validation_needs_review',postprocess_review=str(postprocessing/'review.json'))
-                    readme_event(f'`{run}` 的完整0/.05验证候选均未通过原质量检查，保留结果并停在测试前；见 `{postprocessing}/review.json`。')
+                    log_note(run, f'`{run}` 的完整0/.05验证候选均未通过原质量检查，保留结果并停在测试前；见 `{postprocessing}/review.json`。')
                     raise SystemExit(2)
                 selection_file=postprocessing/'selected.json'
             selected=json.loads(selection_file.read_text())
@@ -196,11 +196,11 @@ def main():
             if not all(checks.values()):
                 if not report_shortfall:
                     state('validation_needs_review',**validation_review)
-                    readme_event(f'`{run}` 的完整验证未通过预设质量检查，保留结果以便审查。指标见 `{validation}/metrics/summary.json`。')
+                    log_note(run, f'`{run}` 的完整验证未通过预设质量检查，保留结果以便审查。指标见 `{validation}/metrics/summary.json`。')
                     raise SystemExit(2)
                 state('validation_shortfall_reported',**validation_review)
                 missing=', '.join(key for key,passed in checks.items() if not passed)
-                readme_event(f'`{run}` 的完整验证未达到 {missing} 的检查线。配置已按登记规则冻结，正式测试量化表 3 差距。')
+                log_note(run, f'`{run}` 的完整验证未达到 {missing} 的检查线。配置已按登记规则冻结，正式测试量化表 3 差距。')
             test=run/('test_full_postprocess' if a.postprocess_plan else 'test_full')
             # 测试只运行一次冻结配置；可选后处理路径同时保留同批原始生成的 clamp0 对照。
             if a.postprocess_plan:
@@ -219,11 +219,11 @@ def main():
             execute(['scripts/plot_progress.py',str(run)])
             summary=json.loads((test/'metrics/summary.json').read_text())
             state('evaluated',test_metrics=summary,report=str(run/'results/REPORT.md'))
-            readme_event(f'`{run}` 的完整测试与报告已产出：`{run}/results/REPORT.md`。以下是实测结果，是否达到论文水平需结合全部指标审查；当前不会自动宣称复现成功。')
+            log_note(run, f'`{run}` 的完整测试与报告已产出：`{run}/results/REPORT.md`。以下是实测结果，是否达到论文水平需结合全部指标审查；当前不会自动宣称复现成功。')
         except Exception as error:
             # 记录失败阶段和错误类型后原样抛出；保留 checkpoint、采样缓存和日志供排查/续跑。
             state('failed',error=f'{type(error).__name__}: {error}')
-            readme_event(f'`{run}` 工作流发生错误：{type(error).__name__}；检查点和已完成采样保留，继续排查时查看 `{run}/pipeline.log`。')
+            log_note(run, f'`{run}` 工作流发生错误：{type(error).__name__}；检查点和已完成采样保留，继续排查时查看 `{run}/pipeline.log`。')
             raise
 
 if __name__=='__main__':main()

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import torch
 from .flow import sample
-from .runtime import exclusive_run,log_event,update_readme_live,timestamp
+from .runtime import exclusive_run,log_event
 
 
 METRICS={'pearson_delta':'PDCorr','mse':'MSE','mae':'MAE',
@@ -76,8 +76,7 @@ def generate(model, data, indices, outdir, noise_std=1., batch_size=32, steps=50
         with exclusive_run(outdir, 'generation') if ranks.primary else nullcontext():
             return _generate_distributed(model, data, indices, outdir, options, resume, ranks)
     start = _generation_start(outdir, indices, options, resume)
-    progress = lambda completed: _report_generation(outdir, completed, len(indices), steps)
-    result, raw_result = _generate_local(model, data, indices, outdir, options, start, progress)
+    result, raw_result = _generate_local(model, data, indices, outdir, options, start)
     _save_sample_statistics(outdir, result, raw_result)
     return result
 
@@ -123,11 +122,6 @@ def _mark_generated(outdir, options, completed, total):
     tmp.replace(outdir/'generation_state.json')
 
 
-# 输出当前生成进度并更新实时状态。
-def _report_generation(outdir, completed, total, steps):
-    update_readme_live(f'实时生成评估：`{outdir}`，已生成 **{completed:,}/{total:,}** 个细胞（Heun {steps} 步）；更新于 {timestamp()}。')
-
-
 # 单进程分批调用采样器，必要时保存原始和后处理预测。
 def _generate_local(model, data, indices, outdir, options, start, progress=None):
     batch_size = options['batch_size']
@@ -147,7 +141,8 @@ def _generate_local(model, data, indices, outdir, options, start, progress=None)
         result[a:completed]=np.maximum(x,0) if clamp else x
         result.flush()
         _mark_generated(outdir, options, completed, len(indices))
-        if a//batch_size%10==0:log_event(outdir/'generation.jsonl',{'completed':completed,'total':len(indices)})
+        if a // batch_size % 10 == 0 or completed == len(indices):
+            log_event(outdir / 'generation.jsonl', {'completed': completed, 'total': len(indices)})
         if progress is not None and (a//batch_size%5==0 or completed==len(indices)):
             progress(completed)
     return result, raw_result
@@ -167,7 +162,7 @@ def _generate_distributed(model, data, indices, outdir, options, resume, ranks):
         def report_parts(_):
             completed = start + sum(json.loads(path.read_text())['completed']
                                     for path in directory.glob('rank_*/generation_state.json'))
-            _report_generation(outdir, completed, len(indices), options['steps'])
+            log_event(outdir / 'generation.jsonl', {'completed': completed, 'total': len(indices)})
 
         first, last = bounds[ranks.rank:ranks.rank+2]
         if first < last:
@@ -196,7 +191,7 @@ def _generate_distributed(model, data, indices, outdir, options, resume, ranks):
             if raw_result is not None:
                 raw_result.flush()
             _mark_generated(outdir, options, len(indices), len(indices))
-            update_readme_live(f'{ranks.size} 卡生成评估：`{outdir}`，已合并 **{len(indices):,}** 个细胞；更新于 {timestamp()}。')
+            log_event(outdir / 'generation.jsonl', {'completed': len(indices), 'total': len(indices)})
     elif ranks.primary:
         result, raw_result = _prediction_files(outdir, indices, data.x.shape[1], options['clamp'], start)
     if ranks.primary:

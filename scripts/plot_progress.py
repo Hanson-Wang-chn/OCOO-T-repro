@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('run',nargs='?',default='runs/pilot_sigma_1.0');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('run',nargs='?',default='runs/repro6_main');a=p.parse_args()
     run=Path(a.run);events=[]
     for line in (run/'events.jsonl').read_text().splitlines():
         try:events.append(json.loads(line))

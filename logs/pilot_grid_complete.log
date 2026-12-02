@@ -1,9 +1,0 @@
-{
-  "trials": 8,
-  "best": {
-    "raw": "sigma_1.0_cellinit_1.0",
-    "clamped": "sigma_1.0_cellinit_1.0"
-  },
-  "grid_complete": true,
-  "outdir": "runs/pilot_grid_complete"
-}

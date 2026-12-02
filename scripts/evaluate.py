@@ -7,7 +7,7 @@ import torch
 from ocoot.data import BenchmarkData
 from ocoot.distributed import TrainingRanks
 from ocoot.evaluate import generate, official_metrics
-from ocoot.runtime import readme_event,file_sha256
+from ocoot.runtime import log_note,file_sha256
 
 
 def main():
@@ -58,7 +58,7 @@ def evaluate(a, ranks):
     if ranks.primary:
         summary=official_metrics(data,indices,pred,out/'metrics',de=a.de)
         print(json.dumps(summary,indent=2),flush=True)
-        readme_event(f'完成 `{a.outdir}` 的 {a.split} 评估（细胞 {len(indices):,}，weights={weights}，CFG={a.guidance}）；指标见 `{out}/metrics/summary.json`。PDCorr={summary["PDCorr"]:.4f}，MSE={summary["MSE"]:.5f}。')
+        log_note(out, f'完成 `{a.outdir}` 的 {a.split} 评估（细胞 {len(indices):,}，weights={weights}，CFG={a.guidance}）；指标见 `{out}/metrics/summary.json`。PDCorr={summary["PDCorr"]:.4f}，MSE={summary["MSE"]:.5f}。')
     ranks.barrier()
 
 

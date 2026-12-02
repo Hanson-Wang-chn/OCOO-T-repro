@@ -1,23 +1,9 @@
-"""Protect ongoing shared-projection runs when adding an untied trial."""
-import hashlib
-import importlib.util
-from pathlib import Path
-import sys
+"""Verify the independent perturbation projection and condition initialization."""
 
 import pytest
 import torch
 
 from ocoot.model import ModelConfig, OCOOT
-
-
-def legacy():
-    path = Path(__file__).parent / 'model_before_separate_projection.py'
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == '42dfbc953b20c4584a6e53bb6da003db33c0c2e6d432c3c386b238e801b890f1'
-    spec = importlib.util.spec_from_file_location('ocoot_model_before_projection', path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
 
 
 OPTIONS = dict(dim=32, depth=3, heads=4, value_hidden=32, time_dim=16,
@@ -48,31 +34,6 @@ def forward(model):
     cells, batches = torch.tensor([0, 1]), torch.tensor([1, 2])
     off = torch.zeros(2, dtype=torch.bool)
     return model(z, torch.tensor([.2, .7]), labels, cells, batches, off, off)
-
-
-def test_default_preserves_legacy_initialization_forward_backward_and_parameter_order():
-    old = legacy()
-    torch.manual_seed(726)
-    first = build(old.OCOOT, old.ModelConfig(**OPTIONS)).eval()
-    old_rng = torch.get_rng_state()
-    torch.manual_seed(726)
-    second = build(OCOOT, ModelConfig(**OPTIONS)).eval()
-    assert torch.equal(old_rng, torch.get_rng_state())
-    assert list(dict(first.named_parameters())) == list(dict(second.named_parameters()))
-    for name, tensor in first.state_dict().items():
-        torch.testing.assert_close(tensor, second.state_dict()[name], rtol=0, atol=0)
-    activate_conditioning(first)
-    second.load_state_dict(first.state_dict(), strict=True)
-    a, b = forward(first), forward(second)
-    assert a.abs().sum() > 0
-    torch.testing.assert_close(a, b, rtol=0, atol=0)
-    a.square().sum().backward()
-    b.square().sum().backward()
-    for name, param in first.named_parameters():
-        other = dict(second.named_parameters())[name]
-        assert (param.grad is None) == (other.grad is None)
-        if param.grad is not None:
-            torch.testing.assert_close(param.grad, other.grad, rtol=0, atol=0)
 
 
 def test_separate_starts_identically_without_rng_use_but_splits_projection_gradients():

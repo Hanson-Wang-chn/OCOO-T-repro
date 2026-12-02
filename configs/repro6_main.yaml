@@ -1,15 +1,6 @@
-# OCOO-T Replogle–Nadig 第六轮全量复现配置。
-# 严格忠于 OCOO-T v2 原论文核心算法（Rectified Flow v-prediction、
-# logit-normal(-0.8, 0.8)、双条件 Eq.11 CFG、AdamW 零 weight decay、
-# effective_batch=512、lr=1e-4、5 轮 warmup + cosine 至 0、双 EMA 默认 0.9996、
-# 50 步 Heun + 末步 Euler、2,000 HVG 不做 patch），在第五轮底座上解决五大核心问题：
-#   1. SwiGLU 补齐 JiT ffn_dropout（proj_drop=0.15, attn_drop=0.1, jit_middle），消除 E32 后过拟合；
-#   2. 独立扰动投影（pert_projection=separate）+ ESM2 输入训练期 dropout（pert_drop=0.15），
-#      解耦 2000:1 基因 token 梯度挤压并修复 8 个全局未见扰动崩盘（推理结构不变）；
-#   3. time_scale=100.0 + float32 条件累加，消除 ||t_emb||=65 在 BF16 下压制 p/c 及高 t 退化；
-#   4. value_input_init=kaiming（PyTorch Linear(1, 768) 标准默认初始化），恢复 z=0 附近非线性分辨力；
-#   5. condition_dropout_mode=balanced_3mode（0.08/0.08/0.06）将 v_uncond 覆盖从 1% 升至 6%，
-#      周期验证改用内部时间窗 w=1.05, [0.05, 0.90]，配合 min_epochs=45 / patience=20 充分退火。
+# OCOO-T Replogle–Nadig 第六轮全量训练。
+# 双条件 CFG 与表达阈值使用完整验证集校准，见 repro6_postprocess.json。
+# 周期生成使用 50 步 Heun，最后一步为 Euler。
 seed: 42
 data_dir: data/processed
 run_dir: runs/repro6_main

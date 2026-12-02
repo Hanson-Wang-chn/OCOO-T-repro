@@ -77,7 +77,7 @@ def main():
         for r in rows:text+=f'| {r["metric"]} | {r["baseline_clamp0"]:.5g} | {r["reproduction"]:.5g} |\n'
     text+='\n区间来自测试扰动的 2,000 次 bootstrap，反映条件间差异，不代表多次独立训练的误差。\n\n'
     text+='检查点与采样设置：\n\n```json\n'+json.dumps(config,indent=2,ensure_ascii=False)+'\n```\n'
-    text+='\n原文未公开的实现选择与所有尝试见 `paper/implementation_notes.md`；本表由实际 Cell Eval 结果生成，不自动判定复现成功。\n'
+    text+='\n本轮实现选择见 `paper/implementation_notes.md`；本表由实际 Cell Eval 结果生成，不自动判定复现成功。\n'
     (out/'REPORT.md').write_text(text)
 
 

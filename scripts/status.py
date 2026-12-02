@@ -2,7 +2,6 @@
 import json
 import argparse
 from pathlib import Path
-import subprocess
 import os
 
 
@@ -16,7 +15,7 @@ def process_state(pidfile,script):
 
 
 def status(run_dir=None):
-    candidates=sorted((p for p in Path('runs').glob('*/events.jsonl') if not p.parent.name.startswith('engine_smoke')),
+    candidates=sorted((p for p in Path('runs').glob('*/events.jsonl')),
                  key=lambda p:p.stat().st_mtime,reverse=True)
     files=[Path(run_dir)/'events.jsonl'] if run_dir else candidates
     files=[p for p in files if p.is_file()]
@@ -50,8 +49,6 @@ def status(run_dir=None):
         result['generation']=json.loads(generation[-1].read_text())
         result['generation_path']=str(generation[-1].parent)
     result['active']=bool(result.get('pid_alive') or result.get('pipeline_process',{}).get('alive'))
-    # Pilots may run beside the main model. Make that visible instead of
-    # allowing the most recently written log to hide the other training job.
     result['other_active_training']=[]
     for path in candidates:
         if path.parent==run:continue

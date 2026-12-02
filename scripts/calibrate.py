@@ -15,7 +15,7 @@ from ocoot.data import BenchmarkData
 from ocoot.distributed import TrainingRanks
 from ocoot.evaluate import generate,official_metrics
 from ocoot.postprocess import primary_score, selection_score
-from ocoot.runtime import exclusive_run, file_sha256, readme_event
+from ocoot.runtime import exclusive_run, file_sha256, log_note
 
 
 def write_json_atomic(path,value):
@@ -166,7 +166,7 @@ def calibrate(a, scales, windows, probe_full_interval, ranks):
             if a.mse_weight:
                 record['clamp0_selection_score'] = score(record)
             write_json_atomic(out/'all_results.json',[*records,record])
-            readme_event(f'验证集 CFG 校准 `{tag}`：w={w}，区间 [{low},{high}]，PDCorr={metrics["PDCorr"]:.4f}，PDS_L2={metrics["PDS_L2"]:.4f}，MSE={metrics["MSE"]:.5f}（非测试）。')
+            log_note(out, f'验证集 CFG 校准 `{tag}`：w={w}，区间 [{low},{high}]，PDCorr={metrics["PDCorr"]:.4f}，PDS_L2={metrics["PDS_L2"]:.4f}，MSE={metrics["MSE"]:.5f}（非测试）。')
         record=ranks.from_primary(record)
         records.append(record)
         return record
@@ -197,7 +197,7 @@ def calibrate(a, scales, windows, probe_full_interval, ranks):
     if a.mse_weight:
         selected['mse_weight'] = a.mse_weight
     write_json_atomic(out/'selected.json',selected)
-    readme_event(f'`{out}` 完成验证集校准，共 {len(refined)} 个精炼候选，完整记录见 `all_results.json`。')
+    log_note(out, f'`{out}` 完成验证集校准，共 {len(refined)} 个精炼候选，完整记录见 `all_results.json`。')
     print(json.dumps(selected,indent=2),flush=True)
 
 

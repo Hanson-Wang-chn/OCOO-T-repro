@@ -18,14 +18,12 @@ def metrics():
             'PDS_L1': .8, 'PDS_L2': .82, 'PDS_cos': .81, 'MSE': .009, 'MAE': .06}
 
 
-def test_round_three_full_validation_uses_registered_mse_weight():
-    evidence = Path(__file__).resolve().parents[1] / 'runs/repro3_main/calibration/postprocessing/review.json'
-    candidates = json.loads(evidence.read_text())['candidates']
-    assert len(candidates) == 4
-    legacy = choose_validation_candidate(candidates, DEFAULT_THRESHOLDS)
-    weighted = choose_validation_candidate(candidates, DEFAULT_THRESHOLDS, mse_weight=10.0)
-    assert (legacy['guidance'], legacy['zero_floor']) == (1.375, .05)
-    assert (weighted['guidance'], weighted['zero_floor']) == (1.125, .05)
+def test_round_six_full_validation_reproduces_archived_selection():
+    evidence = Path(__file__).resolve().parents[1] / 'archive/repro6/calibration/postprocessing/review.json'
+    review = json.loads(evidence.read_text())
+    chosen = choose_validation_candidate(review['candidates'], DEFAULT_THRESHOLDS, mse_weight=10.0)
+    assert (chosen['guidance'], chosen['cfg_min'], chosen['cfg_max'], chosen['zero_floor']) == (1.05, .05, .9, .05)
+    assert all(chosen['checks'].values())
 
 
 def setup_pipeline(tmp_path, monkeypatch, use_postprocess, no_feasible=False, changed_gate=False,
@@ -44,7 +42,6 @@ def setup_pipeline(tmp_path, monkeypatch, use_postprocess, no_feasible=False, ch
                                 'allow_validation_shortfall': report_shortfall}))
     namespace = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'scripts/run_experiment.py'))
     module = namespace['main'].__globals__
-    monkeypatch.setitem(module, 'readme_event', lambda *args, **kwargs: None)
     calls = []
 
     def fake_run(command, **kwargs):
@@ -117,6 +114,7 @@ def test_parent_uses_correct_full_validation_and_test_routes(tmp_path, monkeypat
         review = json.loads((run / 'validation_review.json').read_text())
     assert review['thresholds'] == DEFAULT_THRESHOLDS and all(review['checks'].values())
     assert json.loads((run / 'pipeline_state.json').read_text())['stage'] == 'evaluated'
+    assert 'results/REPORT.md' in (run / 'progress.md').read_text()
 
 
 def test_parent_stops_before_test_when_no_postprocess_candidate_passes(tmp_path, monkeypatch):
@@ -158,7 +156,6 @@ def test_parent_forwards_calibration_windows_screen_cap_and_refine_top(tmp_path,
     # Update fake calibrate output to carry matching mse_weight=10.0
     namespace = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'scripts/run_experiment.py'))
     module = namespace['main'].__globals__
-    monkeypatch.setitem(module, 'readme_event', lambda *args, **kwargs: None)
     recorded = []
     checkpoint = run / 'best_generation.pt'
 
