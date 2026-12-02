@@ -1,0 +1,23 @@
+# C uses 3,072 more perturbed-cell draws than round six to finish a full batch.
+experiment_name: 第六轮近似扰动细胞预算的 ST-HVG
+perturbation_features: onehot
+include_control_targets: false
+seed: 42
+set_size: 64
+sets_per_step: 64
+hidden_dim: 328
+intermediate_dim: 3072
+layers: 8
+heads: 12
+head_dim: 64
+learning_rate: 0.001
+lr_schedule: constant
+warmup_steps: 0
+min_lr_ratio: 0.0
+gradient_clip: 10.0
+max_steps: 7687
+validate_every: 1000
+save_every: 1000
+precision: fp32
+pad_short_eval_sets: true
+eval_max_value: 14.0

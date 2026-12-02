@@ -1,16 +1,23 @@
-# Arc ST-HVG HepG2 architecture. The target encoding and the cell budget
-# are matched to the sixth-round experiment. See cmp-state.md.
-perturbation_features: esm2
+# A uses Arc's ST-HVG architecture with the round-six batch and scoring policy.
+experiment_name: 第六轮无批次条件的 ST-HVG 基线
+perturbation_features: onehot
+include_control_targets: true
 seed: 42
 set_size: 64
-sets_per_step: 8
+sets_per_step: 64
 hidden_dim: 328
 intermediate_dim: 3072
 layers: 8
 heads: 12
 head_dim: 64
 learning_rate: 0.001
+lr_schedule: constant
+warmup_steps: 0
+min_lr_ratio: 0.0
 gradient_clip: 10.0
-max_steps: 61490
-validate_every: 5590
-save_every: 1000
+max_steps: 100000
+validate_every: 2000
+save_every: 2000
+precision: fp32
+pad_short_eval_sets: true
+eval_max_value: 14.0

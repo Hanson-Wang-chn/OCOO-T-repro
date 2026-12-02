@@ -1,0 +1,23 @@
+# B and D share the schedule, selection policy and common initial weights.
+experiment_name: 共享第六轮 ESM2 扰动先验的 ST-HVG
+perturbation_features: esm2
+include_control_targets: true
+seed: 42
+set_size: 64
+sets_per_step: 64
+hidden_dim: 328
+intermediate_dim: 3072
+layers: 8
+heads: 12
+head_dim: 64
+learning_rate: 0.0001
+lr_schedule: cosine
+warmup_steps: 2000
+min_lr_ratio: 0.05
+gradient_clip: 10.0
+max_steps: 100000
+validate_every: 2000
+save_every: 2000
+precision: fp32
+pad_short_eval_sets: true
+eval_max_value: 14.0

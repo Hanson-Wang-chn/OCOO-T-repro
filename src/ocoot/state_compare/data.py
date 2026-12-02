@@ -26,7 +26,7 @@ def round6_identity(data, esm_features=None):
         raise ValueError("expression.npy differs from the round-six log1p HVG matrix")
     identity = {"labels_sha256": digest.hexdigest(), "expression_sha256": expression_hash}
     if esm_features is not None:
-        targets = np.unique(data.meta["pert"][data.meta["split"] != 3])
+        targets = target_ids(data, include_control_targets=False)
         # Verify the target-to-protein mapping without depending on roundoff in
         # the mean fallback for missing targets or the torch serialization format.
         observed = ~esm_features[targets, 5120:].bool().any(dim=1)
@@ -38,8 +38,13 @@ def round6_identity(data, esm_features=None):
     return identity
 
 
-def target_features(data, encoding):
-    targets = np.unique(data.meta["pert"][data.meta["split"] != 3])
+def target_ids(data, include_control_targets):
+    perts = data.meta["pert"]
+    return np.unique(perts if include_control_targets else perts[data.meta["split"] != 3])
+
+
+def target_features(data, encoding, include_control_targets=False):
+    targets = target_ids(data, include_control_targets)
     size = len(data.vocab["all_genes"])
     if encoding == "onehot":
         table = torch.zeros(size, len(targets))
@@ -67,16 +72,23 @@ def condition_groups(cell, pert, rows):
 
 
 class CellSets:
-    def __init__(self, data):
+    def __init__(self, data, include_control_targets=False):
         self.data = data
+        self.include_control_targets = bool(include_control_targets)
         cell, pert = data.meta["cell"], data.meta["pert"]
         self.controls = {int(line): data.control[cell[data.control] == line]
                          for line in np.unique(cell[data.control])}
-        groups = condition_groups(cell, pert, data.train)
+        train_rows = (np.concatenate((data.train, data.control))
+                      if self.include_control_targets else data.train)
+        allowed_splits = (0, 3) if self.include_control_targets else (0,)
+        if not np.all(np.isin(data.meta["split"][train_rows], allowed_splits)):
+            raise ValueError("Training target rows must come strictly from allowed training splits")
+        groups = condition_groups(cell, pert, train_rows)
         self.train_groups = list(groups.values())
         self.train_lines = [line for line, target in groups]
+        self.train_target_cells = len(train_rows)
         # Equal expected weight per training cell despite widely varying group sizes.
-        self.weights = np.array([len(rows) for rows in self.train_groups]) / len(data.train)
+        self.weights = np.array([len(rows) for rows in self.train_groups], dtype=np.float64) / self.train_target_cells
         if set(np.unique(cell)) != set(self.controls):
             raise ValueError("Each cell line requires a non-targeting control pool")
 
