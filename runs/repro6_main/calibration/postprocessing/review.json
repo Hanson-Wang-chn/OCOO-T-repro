@@ -1,0 +1,536 @@
+{
+  "time": "2026-12-02T08:38:53+08:00",
+  "scope": "complete validation only",
+  "cells_each": 4825,
+  "perturbations": 60,
+  "thresholds": {
+    "min_val_pdcorr": 0.35,
+    "min_val_pds": 0.75,
+    "min_val_pds_each": 0.7,
+    "max_val_mse": 0.02,
+    "max_val_mae": 0.09,
+    "min_val_deover": 0.18,
+    "min_val_deprec": 0.18,
+    "min_val_diragr": 0.7
+  },
+  "candidates": [
+    {
+      "tag": "refine_00",
+      "guidance": 1.05,
+      "cfg_min": 0.0,
+      "cfg_max": 1.0,
+      "clamp": true,
+      "cap": null,
+      "metrics": {
+        "PDCorr": 0.4255620042909868,
+        "MSE": 0.008933287779412543,
+        "MAE": 0.06290280610943834,
+        "PDS_L1": 0.8272222222222222,
+        "PDS_L2": 0.8386111111111111,
+        "PDS_cos": 0.7733333333333332,
+        "DEOver": 0.1951553137733714,
+        "DEPrec": 0.10263367211705389,
+        "DirAgr": 0.8381658946226507
+      },
+      "raw_metrics": {
+        "PDCorr": 0.4237463047053704,
+        "MSE": 0.009002737778549394,
+        "MAE": 0.06320712078983586,
+        "PDS_L1": 0.826388888888889,
+        "PDS_L2": 0.8383333333333332,
+        "PDS_cos": 0.7722222222222221
+      },
+      "score": 1.2386175598465423,
+      "cache_provenance": {
+        "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_00",
+        "raw_unclamped": true,
+        "split": "validation",
+        "files": {
+          "prediction.npy": "1e0e8308b161424d59b7ae0d0534f8ca5521fb0abfaf52cb30cd9929f1465bf0",
+          "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+          "generation_state.json": "81271043bdf8110baf5e60626517e3eb33cde34a1e8a8c2d3624c907252f3c85"
+        }
+      },
+      "clamp0_selection_score": 1.149284682052417,
+      "zero_floor": 0.0,
+      "mse_weight": 10.0,
+      "selection_score": 1.149284682052417,
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_00/metrics_clamped/summary.json"
+    },
+    {
+      "tag": "refine_00",
+      "guidance": 1.05,
+      "cfg_min": 0.0,
+      "cfg_max": 1.0,
+      "clamp": true,
+      "cap": null,
+      "metrics": {
+        "PDCorr": 0.4234868498014597,
+        "MSE": 0.00899586005252786,
+        "MAE": 0.06319202985614539,
+        "PDS_L1": 0.826388888888889,
+        "PDS_L2": 0.8377777777777776,
+        "PDS_cos": 0.7724999999999999,
+        "DEOver": 0.25571857784222696,
+        "DEPrec": 0.23685586584356572,
+        "DirAgr": 0.8402680873174119
+      },
+      "raw_metrics": {
+        "PDCorr": 0.4237463047053704,
+        "MSE": 0.009002737778549394,
+        "MAE": 0.06320712078983586,
+        "PDS_L1": 0.826388888888889,
+        "PDS_L2": 0.8383333333333332,
+        "PDS_cos": 0.7722222222222221
+      },
+      "score": 1.2357090720236819,
+      "cache_provenance": {
+        "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_00",
+        "raw_unclamped": true,
+        "split": "validation",
+        "files": {
+          "prediction.npy": "1e0e8308b161424d59b7ae0d0534f8ca5521fb0abfaf52cb30cd9929f1465bf0",
+          "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+          "generation_state.json": "81271043bdf8110baf5e60626517e3eb33cde34a1e8a8c2d3624c907252f3c85"
+        }
+      },
+      "clamp0_selection_score": 1.149284682052417,
+      "zero_floor": 0.05,
+      "mse_weight": 10.0,
+      "selection_score": 1.1457504714984033,
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": true,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_00_floor_0p05/metrics/summary.json"
+    },
+    {
+      "tag": "refine_01",
+      "guidance": 0.75,
+      "cfg_min": 0.0,
+      "cfg_max": 1.0,
+      "clamp": true,
+      "cap": null,
+      "metrics": {
+        "PDCorr": 0.41925369544575614,
+        "MSE": 0.007073364606670415,
+        "MAE": 0.05868238965049386,
+        "PDS_L1": 0.8100000000000002,
+        "PDS_L2": 0.8200000000000002,
+        "PDS_cos": 0.7541666666666667,
+        "DEOver": 0.16081554212421809,
+        "DEPrec": 0.09861432145702233,
+        "DirAgr": 0.8296106736481605
+      },
+      "raw_metrics": {
+        "PDCorr": 0.41731152644691366,
+        "MSE": 0.007097274652915075,
+        "MAE": 0.05866915748144189,
+        "PDS_L1": 0.8119444444444446,
+        "PDS_L2": 0.8211111111111112,
+        "PDS_cos": 0.7525000000000001
+      },
+      "score": 1.2139759176679785,
+      "cache_provenance": {
+        "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_01",
+        "raw_unclamped": true,
+        "split": "validation",
+        "files": {
+          "prediction.npy": "60e01b6794379f8cfb969790e97d325ea5680e3cd1cb9a1409b3e41b0853d4ef",
+          "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+          "generation_state.json": "eba29f01b09908a1d103e4413555e58093eb8ca563d589bb55451b1b0705a8bc"
+        }
+      },
+      "clamp0_selection_score": 1.1432422716012745,
+      "zero_floor": 0.0,
+      "mse_weight": 10.0,
+      "selection_score": 1.1432422716012745,
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": false,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_01/metrics_clamped/summary.json"
+    },
+    {
+      "tag": "refine_01",
+      "guidance": 0.75,
+      "cfg_min": 0.0,
+      "cfg_max": 1.0,
+      "clamp": true,
+      "cap": null,
+      "metrics": {
+        "PDCorr": 0.4172133003827184,
+        "MSE": 0.007091903156833723,
+        "MAE": 0.05864215989907583,
+        "PDS_L1": 0.8116666666666668,
+        "PDS_L2": 0.8208333333333334,
+        "PDS_cos": 0.7516666666666668,
+        "DEOver": 0.20821907058635117,
+        "DEPrec": 0.1979521247652865,
+        "DirAgr": 0.8223447932779658
+      },
+      "raw_metrics": {
+        "PDCorr": 0.41731152644691366,
+        "MSE": 0.007097274652915075,
+        "MAE": 0.05866915748144189,
+        "PDS_L1": 0.8119444444444446,
+        "PDS_L2": 0.8211111111111112,
+        "PDS_cos": 0.7525000000000001
+      },
+      "score": 1.2119355226049409,
+      "cache_provenance": {
+        "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_01",
+        "raw_unclamped": true,
+        "split": "validation",
+        "files": {
+          "prediction.npy": "60e01b6794379f8cfb969790e97d325ea5680e3cd1cb9a1409b3e41b0853d4ef",
+          "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+          "generation_state.json": "eba29f01b09908a1d103e4413555e58093eb8ca563d589bb55451b1b0705a8bc"
+        }
+      },
+      "clamp0_selection_score": 1.1432422716012745,
+      "zero_floor": 0.05,
+      "mse_weight": 10.0,
+      "selection_score": 1.1410164910366036,
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": true,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_01_floor_0p05/metrics/summary.json"
+    },
+    {
+      "tag": "refine_02",
+      "guidance": 1.05,
+      "cfg_min": 0.05,
+      "cfg_max": 0.9,
+      "clamp": true,
+      "cap": null,
+      "metrics": {
+        "PDCorr": 0.4191106659593061,
+        "MSE": 0.008519681473262607,
+        "MAE": 0.06192342648282647,
+        "PDS_L1": 0.8291666666666667,
+        "PDS_L2": 0.8394444444444445,
+        "PDS_cos": 0.7913888888888888,
+        "DEOver": 0.1926055086235458,
+        "DEPrec": 0.10187733513069105,
+        "DirAgr": 0.8307599945735862
+      },
+      "raw_metrics": {
+        "PDCorr": 0.41730611213618735,
+        "MSE": 0.008564372888455789,
+        "MAE": 0.06207001361375054,
+        "PDS_L1": 0.8300000000000001,
+        "PDS_L2": 0.8391666666666667,
+        "PDS_cos": 0.7877777777777779
+      },
+      "score": 1.239110665959306,
+      "cache_provenance": {
+        "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02",
+        "raw_unclamped": true,
+        "split": "validation",
+        "files": {
+          "prediction.npy": "b2a1784b8ece5ceca5c3ca76567df5de20d6eb0c53ab35da70870744479f42fb",
+          "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+          "generation_state.json": "e2c7985b1db9c438b8ed5193dea4cb1df077cf8b8dbf5fb849bdae17f9a89b54"
+        }
+      },
+      "clamp0_selection_score": 1.15391385122668,
+      "zero_floor": 0.0,
+      "mse_weight": 10.0,
+      "selection_score": 1.15391385122668,
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02/metrics_clamped/summary.json"
+    },
+    {
+      "tag": "refine_02",
+      "guidance": 1.05,
+      "cfg_min": 0.05,
+      "cfg_max": 0.9,
+      "clamp": true,
+      "cap": null,
+      "metrics": {
+        "PDCorr": 0.4170780740038026,
+        "MSE": 0.008557616335262233,
+        "MAE": 0.06205182696382205,
+        "PDS_L1": 0.8300000000000001,
+        "PDS_L2": 0.8391666666666666,
+        "PDS_cos": 0.7877777777777779,
+        "DEOver": 0.2521650119027302,
+        "DEPrec": 0.23771245506643393,
+        "DirAgr": 0.8323981654602031
+      },
+      "raw_metrics": {
+        "PDCorr": 0.41730611213618735,
+        "MSE": 0.008564372888455789,
+        "MAE": 0.06207001361375054,
+        "PDS_L1": 0.8300000000000001,
+        "PDS_L2": 0.8391666666666667,
+        "PDS_cos": 0.7877777777777779
+      },
+      "score": 1.2360595554852842,
+      "cache_provenance": {
+        "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02",
+        "raw_unclamped": true,
+        "split": "validation",
+        "files": {
+          "prediction.npy": "b2a1784b8ece5ceca5c3ca76567df5de20d6eb0c53ab35da70870744479f42fb",
+          "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+          "generation_state.json": "e2c7985b1db9c438b8ed5193dea4cb1df077cf8b8dbf5fb849bdae17f9a89b54"
+        }
+      },
+      "clamp0_selection_score": 1.15391385122668,
+      "zero_floor": 0.05,
+      "mse_weight": 10.0,
+      "selection_score": 1.1504833921326618,
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": true,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_02_floor_0p05/metrics/summary.json"
+    },
+    {
+      "tag": "refine_03",
+      "guidance": 1.05,
+      "cfg_min": 0.05,
+      "cfg_max": 0.85,
+      "clamp": true,
+      "cap": null,
+      "metrics": {
+        "PDCorr": 0.41897781086930386,
+        "MSE": 0.008495135746973878,
+        "MAE": 0.06185785920048754,
+        "PDS_L1": 0.8291666666666667,
+        "PDS_L2": 0.8388888888888889,
+        "PDS_cos": 0.7911111111111111,
+        "DEOver": 0.19204575950903927,
+        "DEPrec": 0.10186494358775522,
+        "DirAgr": 0.8304555734089074
+      },
+      "raw_metrics": {
+        "PDCorr": 0.4171431798497603,
+        "MSE": 0.008539908689757188,
+        "MAE": 0.06200640934209029,
+        "PDS_L1": 0.8294444444444445,
+        "PDS_L2": 0.8388888888888888,
+        "PDS_cos": 0.7877777777777778
+      },
+      "score": 1.238700033091526,
+      "cache_provenance": {
+        "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_03",
+        "raw_unclamped": true,
+        "split": "validation",
+        "files": {
+          "prediction.npy": "df8078cdbe1208ad75fb53941712da05e197bc9572fbdbbc512e35274b76b525",
+          "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+          "generation_state.json": "9c9598dc10500a1a27ee4654652988c499a1246bf9f834573e76ecc0eb8663d3"
+        }
+      },
+      "clamp0_selection_score": 1.1537486756217874,
+      "zero_floor": 0.0,
+      "mse_weight": 10.0,
+      "selection_score": 1.1537486756217874,
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_03/metrics_clamped/summary.json"
+    },
+    {
+      "tag": "refine_03",
+      "guidance": 1.05,
+      "cfg_min": 0.05,
+      "cfg_max": 0.85,
+      "clamp": true,
+      "cap": null,
+      "metrics": {
+        "PDCorr": 0.41694978174055,
+        "MSE": 0.008532581519102678,
+        "MAE": 0.061984808556735514,
+        "PDS_L1": 0.8291666666666668,
+        "PDS_L2": 0.8386111111111111,
+        "PDS_cos": 0.7877777777777778,
+        "DEOver": 0.2520287980145987,
+        "DEPrec": 0.23827860643424398,
+        "DirAgr": 0.8323599460886777
+      },
+      "raw_metrics": {
+        "PDCorr": 0.4171431798497603,
+        "MSE": 0.008539908689757188,
+        "MAE": 0.06200640934209029,
+        "PDS_L1": 0.8294444444444445,
+        "PDS_L2": 0.8388888888888888,
+        "PDS_cos": 0.7877777777777778
+      },
+      "score": 1.2354683002590685,
+      "cache_provenance": {
+        "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_03",
+        "raw_unclamped": true,
+        "split": "validation",
+        "files": {
+          "prediction.npy": "df8078cdbe1208ad75fb53941712da05e197bc9572fbdbbc512e35274b76b525",
+          "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+          "generation_state.json": "9c9598dc10500a1a27ee4654652988c499a1246bf9f834573e76ecc0eb8663d3"
+        }
+      },
+      "clamp0_selection_score": 1.1537486756217874,
+      "zero_floor": 0.05,
+      "mse_weight": 10.0,
+      "selection_score": 1.1501424850680417,
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": true,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_03_floor_0p05/metrics/summary.json"
+    }
+  ],
+  "selected": {
+    "tag": "refine_02",
+    "guidance": 1.05,
+    "cfg_min": 0.05,
+    "cfg_max": 0.9,
+    "clamp": true,
+    "cap": null,
+    "metrics": {
+      "PDCorr": 0.4170780740038026,
+      "MSE": 0.008557616335262233,
+      "MAE": 0.06205182696382205,
+      "PDS_L1": 0.8300000000000001,
+      "PDS_L2": 0.8391666666666666,
+      "PDS_cos": 0.7877777777777779,
+      "DEOver": 0.2521650119027302,
+      "DEPrec": 0.23771245506643393,
+      "DirAgr": 0.8323981654602031
+    },
+    "raw_metrics": {
+      "PDCorr": 0.41730611213618735,
+      "MSE": 0.008564372888455789,
+      "MAE": 0.06207001361375054,
+      "PDS_L1": 0.8300000000000001,
+      "PDS_L2": 0.8391666666666667,
+      "PDS_cos": 0.7877777777777779
+    },
+    "score": 1.2360595554852842,
+    "cache_provenance": {
+      "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02",
+      "raw_unclamped": true,
+      "split": "validation",
+      "files": {
+        "prediction.npy": "b2a1784b8ece5ceca5c3ca76567df5de20d6eb0c53ab35da70870744479f42fb",
+        "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+        "generation_state.json": "e2c7985b1db9c438b8ed5193dea4cb1df077cf8b8dbf5fb849bdae17f9a89b54"
+      }
+    },
+    "clamp0_selection_score": 1.15391385122668,
+    "zero_floor": 0.05,
+    "mse_weight": 10.0,
+    "selection_score": 1.1504833921326618,
+    "checks": {
+      "PDCorr": true,
+      "mean_PDS": true,
+      "DEOver": true,
+      "DEPrec": true,
+      "DirAgr": true,
+      "PDS_L1": true,
+      "PDS_L2": true,
+      "PDS_cos": true,
+      "MSE": true,
+      "MAE": true
+    },
+    "candidate_metrics_path": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_02_floor_0p05/metrics/summary.json"
+  },
+  "protocol": {
+    "plan_sha256": "874a392d1ceea929f1d60700d57e7b11cc84c515a5ecb64a034e1d96bd9aa253",
+    "calibration_config_sha256": "2c51b8b1a86d8140330e57d84d88ac988c708e888363e0ec09930d9814348600",
+    "base_results_sha256": "fa9c3e67ff199b8cf7a42cf298eabf849f8b86cb708b73970bceab326390e95c",
+    "original_selected_sha256": "466cab20ea4eaee49cdf9199139a5ccd22241b51b1171cb3150697b696414acf",
+    "checkpoint_sha256": "af2d125c7e21d958752726280437fd31b98d0b07eff91455d1d3e762c61557e9",
+    "data_files_sha256": {
+      "expression.npy": "9fdfab26056c7f9b5b024b8206357847aafddfed8b385bfb0d7f349b3cf0596c",
+      "metadata.npz": "fdc81f636c89ac81855f8eebbb4c26ab47afff376daff6eef250c4b2981abb75",
+      "vocab.json": "2f30ef9c79e1447e66fd0aad13c385a6d90a297a8cafce449469be047bfdb2f7"
+    },
+    "source_sha256": {
+      "scripts/select_validation_postprocess.py": "6d37ef94783301e4c8515ca754928c7afa3555a230bc13b3fbb2a2bfc956c040",
+      "src/ocoot/postprocess.py": "edfc9e67358398994733d4d28a8862012e9d7beb9fbd3af74c12754bfe4e8a19"
+    }
+  },
+  "mse_weight": 10.0,
+  "score": 1.2360595554852842,
+  "selection_score": 1.1504833921326618,
+  "test_access": false,
+  "new_generated_samples": 0,
+  "allow_validation_shortfall": false,
+  "decision_policy": "Highest PDCorr plus mean PDS minus weighted MSE among candidates passing all original checks. With explicit report mode and no passing case, choose the lowest total relative shortfall."
+}

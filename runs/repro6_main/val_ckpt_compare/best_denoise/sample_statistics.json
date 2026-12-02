@@ -1,0 +1,19 @@
+{
+  "raw": {
+    "mean": 0.4128396204895044,
+    "std": 0.6592996160145087,
+    "min": -0.14343519508838654,
+    "max": 6.3732991218566895,
+    "negative_fraction": 0.2646625,
+    "zero_fraction": 0.0
+  },
+  "evaluated": {
+    "mean": 0.41751600643761694,
+    "std": 0.6562479730092582,
+    "min": 0.0,
+    "max": 6.3732991218566895,
+    "negative_fraction": 0.0,
+    "zero_fraction": 0.2646625
+  },
+  "postprocess": "clamp_min_0"
+}

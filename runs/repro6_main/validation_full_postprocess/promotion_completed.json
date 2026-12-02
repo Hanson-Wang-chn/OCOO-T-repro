@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-02T08:39:27+08:00",
+  "source": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02",
+  "cells": 4825,
+  "new_generated_samples": 0,
+  "gpu_used": false,
+  "test_access": false,
+  "raw_samples_retained_bitwise": true,
+  "all9_metrics_recomputed_and_agree_atol": 1e-10,
+  "metrics": {
+    "PDCorr": 0.4170780740038026,
+    "MSE": 0.008557616335262233,
+    "MAE": 0.06205182696382205,
+    "PDS_L1": 0.8300000000000001,
+    "PDS_L2": 0.8391666666666666,
+    "PDS_cos": 0.7877777777777779,
+    "DEOver": 0.2521650119027302,
+    "DEPrec": 0.23771245506643393,
+    "DirAgr": 0.8323981654602031
+  },
+  "protocol": {
+    "selected_sha256": "4b3749d2f11f71b05324d328c7d0bf8c37fc4c95e572646f8762d14d75444c94",
+    "calibration_config_sha256": "2c51b8b1a86d8140330e57d84d88ac988c708e888363e0ec09930d9814348600",
+    "source": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02",
+    "source_files_sha256": {
+      "prediction.npy": "b2a1784b8ece5ceca5c3ca76567df5de20d6eb0c53ab35da70870744479f42fb",
+      "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+      "generation_state.json": "e2c7985b1db9c438b8ed5193dea4cb1df077cf8b8dbf5fb849bdae17f9a89b54"
+    },
+    "checkpoint_sha256": "af2d125c7e21d958752726280437fd31b98d0b07eff91455d1d3e762c61557e9",
+    "data_files_sha256": {
+      "expression.npy": "9fdfab26056c7f9b5b024b8206357847aafddfed8b385bfb0d7f349b3cf0596c",
+      "metadata.npz": "fdc81f636c89ac81855f8eebbb4c26ab47afff376daff6eef250c4b2981abb75",
+      "vocab.json": "2f30ef9c79e1447e66fd0aad13c385a6d90a297a8cafce449469be047bfdb2f7"
+    },
+    "script_sha256": "9e465ed9e321468c34b686282b07c0292ab6d9c4f83fb2aba3f5d6344f90ef3d",
+    "zero_floor": 0.05,
+    "postprocess_review_sha256": "8b9f368174b53e8a1fde6a84f8e32fcd628087b19ad453f9cf1240580b35e18a"
+  },
+  "output_sha256": {
+    "prediction_raw.npy": "b2a1784b8ece5ceca5c3ca76567df5de20d6eb0c53ab35da70870744479f42fb",
+    "prediction.npy": "4a312763d9062847dbe7e9d05e2065729fd9694d2b62ad0f72a378a58dc4af79",
+    "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "generation_state.json": "7b4a8a95f463ccd63cde6ce24e27f950c1c8a32b040dca0040f4adc0b05913b7",
+    "evaluation_config.json": "773dc6fe13480f120124f1003c1d14d9c68322f86026a20231391aef756ff6b9",
+    "metrics/summary.json": "43d6afd89907074b3c3e10a7afe38dccc4c33569431a1ad0c93a1e785a512b8b",
+    "metrics/results.csv": "6cb106ef24ddb55cab0ab82c6eacf2a9a4efa77ff15bded1c76364c9545321a3"
+  }
+}

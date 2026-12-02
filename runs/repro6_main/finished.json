@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-02T02:29:49+08:00",
+  "step": 61490,
+  "epoch": 55.0,
+  "planned_epochs": 80,
+  "stopped_early": true,
+  "early_reference_epoch": 35,
+  "best_validation_generation": 1.0976379926789
+}

@@ -1,0 +1,45 @@
+{
+  "time": "2026-12-02T08:38:53+08:00",
+  "cells_each": 4825,
+  "selected_sha256": "4b3749d2f11f71b05324d328c7d0bf8c37fc4c95e572646f8762d14d75444c94",
+  "review_sha256": "8b9f368174b53e8a1fde6a84f8e32fcd628087b19ad453f9cf1240580b35e18a",
+  "output_sha256": {
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/selected.json": "4b3749d2f11f71b05324d328c7d0bf8c37fc4c95e572646f8762d14d75444c94",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/review.json": "8b9f368174b53e8a1fde6a84f8e32fcd628087b19ad453f9cf1240580b35e18a",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_00/metrics_clamped/summary.json": "4f28a6b038c13d3fd6bbd636d70af3d2a849c9da932daee83468f77afa378275",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_00/metrics_clamped/results.csv": "4288a61a9e72ba3316be079891359b734eda5198cbcd41499b4972c03a8e073c",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_00_floor_0p05/metrics/summary.json": "e3e46712e654edd50640c86c7c01ee9dc8025d65bf354e49dd07f56f8b59e837",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_00_floor_0p05/metrics/results.csv": "acdc2e350beb614e48aa7c1e2475f628c60e8c1e20995c04a8cba03a1a3e4c2a",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_01/metrics_clamped/summary.json": "cf5da653778ab5b3d4f2fff1fab541df2d8c74daa6edb9973e96366afc2a057e",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_01/metrics_clamped/results.csv": "5d505884398dd4de4160d693cd8ec3f8b3ecb8baf7e0b79602cb2b9e517c8fe7",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_01_floor_0p05/metrics/summary.json": "248fe24c4fc21cdcc17b13cb5026f4c31d42fee1f3fc0f35e71e5577a591e8d3",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_01_floor_0p05/metrics/results.csv": "86cfab57ab8b2e937f953003af65d7c8916a1b41bffc327538b1df14068fd143",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02/metrics_clamped/summary.json": "0ad0016c5b1be793d9c57fd30d42732c6d8cb53ea51c0267c2c0beb22fc5c9cb",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02/metrics_clamped/results.csv": "c61e97dbe48b7b4926a75ddc4217419cd465df711d6f7f34dc986279c36f52f5",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_02_floor_0p05/metrics/summary.json": "43d6afd89907074b3c3e10a7afe38dccc4c33569431a1ad0c93a1e785a512b8b",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_02_floor_0p05/metrics/results.csv": "6cb106ef24ddb55cab0ab82c6eacf2a9a4efa77ff15bded1c76364c9545321a3",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_03/metrics_clamped/summary.json": "57ab138dc175d036680aebfe94517e484e693e189a107efc34d332be349d9087",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_03/metrics_clamped/results.csv": "9e434be08d424dfd211f5081596d1cb5d6f29fe75e27fa0763c5d5fbd971ef9e",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_03_floor_0p05/metrics/summary.json": "16ff61d9e87fa0a210dc62df59aa542caa840bb6de115c75b08e3ecb7e834df0",
+    "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/postprocessing/refine_03_floor_0p05/metrics/results.csv": "12fa3741d7e92aa8e946e87aee20c9db8ab66b8f850a7aaa68900cd5deb731ec"
+  },
+  "protocol": {
+    "plan_sha256": "874a392d1ceea929f1d60700d57e7b11cc84c515a5ecb64a034e1d96bd9aa253",
+    "calibration_config_sha256": "2c51b8b1a86d8140330e57d84d88ac988c708e888363e0ec09930d9814348600",
+    "base_results_sha256": "fa9c3e67ff199b8cf7a42cf298eabf849f8b86cb708b73970bceab326390e95c",
+    "original_selected_sha256": "466cab20ea4eaee49cdf9199139a5ccd22241b51b1171cb3150697b696414acf",
+    "checkpoint_sha256": "af2d125c7e21d958752726280437fd31b98d0b07eff91455d1d3e762c61557e9",
+    "data_files_sha256": {
+      "expression.npy": "9fdfab26056c7f9b5b024b8206357847aafddfed8b385bfb0d7f349b3cf0596c",
+      "metadata.npz": "fdc81f636c89ac81855f8eebbb4c26ab47afff376daff6eef250c4b2981abb75",
+      "vocab.json": "2f30ef9c79e1447e66fd0aad13c385a6d90a297a8cafce449469be047bfdb2f7"
+    },
+    "source_sha256": {
+      "scripts/select_validation_postprocess.py": "6d37ef94783301e4c8515ca754928c7afa3555a230bc13b3fbb2a2bfc956c040",
+      "src/ocoot/postprocess.py": "edfc9e67358398994733d4d28a8862012e9d7beb9fbd3af74c12754bfe4e8a19"
+    }
+  },
+  "cpu_only": true,
+  "test_access": false,
+  "new_generated_samples": 0
+}

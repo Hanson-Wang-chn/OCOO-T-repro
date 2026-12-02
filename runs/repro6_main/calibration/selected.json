@@ -1,0 +1,62 @@
+{
+  "tag": "refine_02",
+  "guidance": 1.05,
+  "cfg_min": 0.05,
+  "cfg_max": 0.9,
+  "clamp": true,
+  "cap": null,
+  "metrics": {
+    "PDCorr": 0.4191106659593061,
+    "MSE": 0.008519681473262607,
+    "MAE": 0.06192342648282647,
+    "PDS_L1": 0.8291666666666667,
+    "PDS_L2": 0.8394444444444445,
+    "PDS_cos": 0.7913888888888888,
+    "DEOver": 0.1926055086235458,
+    "DEPrec": 0.10187733513069105,
+    "DirAgr": 0.8307599945735862
+  },
+  "raw_metrics": {
+    "PDCorr": 0.41730611213618735,
+    "MSE": 0.008564372888455789,
+    "MAE": 0.06207001361375054,
+    "PDS_L1": 0.8300000000000001,
+    "PDS_L2": 0.8391666666666667,
+    "PDS_cos": 0.7877777777777779
+  },
+  "score": 1.239110665959306,
+  "cache_provenance": {
+    "directory": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02",
+    "raw_unclamped": true,
+    "split": "validation",
+    "files": {
+      "prediction.npy": "b2a1784b8ece5ceca5c3ca76567df5de20d6eb0c53ab35da70870744479f42fb",
+      "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+      "generation_state.json": "e2c7985b1db9c438b8ed5193dea4cb1df077cf8b8dbf5fb849bdae17f9a89b54"
+    }
+  },
+  "clamp0_selection_score": 1.15391385122668,
+  "checkpoint": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/best_denoise.pt",
+  "checkpoint_sha256": "af2d125c7e21d958752726280437fd31b98d0b07eff91455d1d3e762c61557e9",
+  "step": 34000,
+  "weights": "ema_0.9996",
+  "data_dir": "data/processed",
+  "noise_std": 0.75,
+  "sampling_steps": 50,
+  "seed": 4242,
+  "batch_size": 32,
+  "formal_guidance_policy": "literal_dual_cfg_positive_scale",
+  "source_sha256": {
+    "/home/dataset-assist-0/whs/ocoo-t/scripts/calibrate.py": "94f4cadfff63539591a54ac19b761487713eb62625198549240e6650379e35d1",
+    "src/ocoot/model.py": "e9ee814fac6e9d690103afce5889602bed6e49a036dc3f5eafbdb89c2a79b508",
+    "src/ocoot/flow.py": "d4518079ac692923f365e526aa0c5a8451850e6c92cb9479a88a498811caedd1",
+    "src/ocoot/evaluate.py": "f547f0bc95c5d90c7a16c8fa1da202af5bac0253ae0d985cc7fb7ec0db860f5e",
+    "src/ocoot/data.py": "fb813441832e0f18795e424cda9e93c5fcce92b4b93830ad7c9bfe26ce209b9b",
+    "src/ocoot/postprocess.py": "edfc9e67358398994733d4d28a8862012e9d7beb9fbd3af74c12754bfe4e8a19",
+    "src/ocoot/runtime.py": "dd0b7a5e89c20c021f48689022ec38a0c859abecfe42e1af92fb9876cc15cb6a",
+    "environment.lock.txt": "7103c117f4350d827625e3ff8312834d439593e8eb3d06bc08c1fc83c86a8c18"
+  },
+  "conditional_reference_tag": "screen_00",
+  "note": "Locked using validation only within the literal dual-CFG family; the conditional-only field is diagnostic. 4 refinements used all validation cells.",
+  "mse_weight": 10.0
+}

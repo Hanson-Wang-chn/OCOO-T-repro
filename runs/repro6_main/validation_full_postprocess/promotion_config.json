@@ -1,0 +1,19 @@
+{
+  "selected_sha256": "4b3749d2f11f71b05324d328c7d0bf8c37fc4c95e572646f8762d14d75444c94",
+  "calibration_config_sha256": "2c51b8b1a86d8140330e57d84d88ac988c708e888363e0ec09930d9814348600",
+  "source": "/home/dataset-assist-0/whs/ocoo-t/runs/repro6_main/calibration/refine_02",
+  "source_files_sha256": {
+    "prediction.npy": "b2a1784b8ece5ceca5c3ca76567df5de20d6eb0c53ab35da70870744479f42fb",
+    "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "generation_state.json": "e2c7985b1db9c438b8ed5193dea4cb1df077cf8b8dbf5fb849bdae17f9a89b54"
+  },
+  "checkpoint_sha256": "af2d125c7e21d958752726280437fd31b98d0b07eff91455d1d3e762c61557e9",
+  "data_files_sha256": {
+    "expression.npy": "9fdfab26056c7f9b5b024b8206357847aafddfed8b385bfb0d7f349b3cf0596c",
+    "metadata.npz": "fdc81f636c89ac81855f8eebbb4c26ab47afff376daff6eef250c4b2981abb75",
+    "vocab.json": "2f30ef9c79e1447e66fd0aad13c385a6d90a297a8cafce449469be047bfdb2f7"
+  },
+  "script_sha256": "9e465ed9e321468c34b686282b07c0292ab6d9c4f83fb2aba3f5d6344f90ef3d",
+  "zero_floor": 0.05,
+  "postprocess_review_sha256": "8b9f368174b53e8a1fde6a84f8e32fcd628087b19ad453f9cf1240580b35e18a"
+}

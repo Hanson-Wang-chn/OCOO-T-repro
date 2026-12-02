@@ -1,0 +1,45 @@
+{
+  "time": "2026-12-02T11:17:57+08:00",
+  "evaluation_finished": "2026-12-02T11:17:33+08:00",
+  "population": {
+    "real_perturbed_cells": 26878,
+    "generated_cells": 26878,
+    "shared_real_controls": 4976
+  },
+  "perturbations": 380,
+  "all_output_hashes_verified": 19,
+  "validated_selection_sha256": "4b3749d2f11f71b05324d328c7d0bf8c37fc4c95e572646f8762d14d75444c94",
+  "shared_raw_sha256": "c4c2635617e80ec95cd8fdd9a666ee0d272c5855f8fcbe779a65b4461f3b3464",
+  "globally_unseen_perturbations": [
+    "CACTIN",
+    "CDC20",
+    "CMTR2",
+    "LAMB1",
+    "MRM1",
+    "NOS1AP",
+    "SLC16A5",
+    "SPAG7"
+  ],
+  "gpu_state": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ]
+  ]
+}
