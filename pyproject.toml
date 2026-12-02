@@ -8,6 +8,14 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["torch==2.8.0", "numpy", "scipy", "pandas", "h5py", "anndata", "scanpy", "pyyaml", "requests", "zstandard"]
 
+[project.optional-dependencies]
+state = [
+    "arc-state==0.11.1", "cell-load==0.10.4", "geomloss==0.2.6",
+    "transformers==4.52.4", "peft==0.15.2", "lightning==2.5.5",
+    "pytorch-lightning==2.5.5", "torchmetrics==1.8.2",
+    "cell-eval==0.8.2", "pdex==0.3.0",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
