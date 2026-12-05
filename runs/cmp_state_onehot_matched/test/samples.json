@@ -1,0 +1,35 @@
+{
+  "plan": {
+    "protocol": "f8544167256d770c925d39365b9c6fd1119e425d359294d84f2c8fa122eab158",
+    "checkpoint_sha256": "5beb9410d8008845d42ae6b751cda35033ea04e2cdb476560389ed75fe1db82a",
+    "step": 38000,
+    "seed": 4242,
+    "pad_short_eval_sets": true,
+    "eval_max_value": 14.0,
+    "split": "test",
+    "zero_floor": 0.05,
+    "floors": [
+      0.0,
+      0.05
+    ],
+    "selection_sha256": "995ed8da3ea08f7dcb803eb0760513b7c3707d4b097965e05fd862b6d8d441e3",
+    "reference_sha256": {
+      "selected": "6bff15372df46470091821e99dff8e3235b6948a52611cfe853306ee556cc53e",
+      "clamp0": "07c6736eeecc917560d03eead978542803af4fa025d9a1cf63f1ce2dc2bf0d9c"
+    }
+  },
+  "raw_stats": {
+    "raw_min": 0.0,
+    "raw_max": 10.549001693725586,
+    "negative_fraction": 0.0,
+    "zero_fraction": 0.3796451186844259,
+    "eval_max_value": 14.0,
+    "above_eval_max_count": 0,
+    "above_eval_max_fraction": 0.0
+  },
+  "sha256": {
+    "indices.npy": "b8dddbdec9640ba362d0a2e1d5c5f956c6b7f5ec1fc500c8eee03d6c47e8b2ff",
+    "basal_indices.npy": "8cbfda3fbd6269d9ac2feeaca067d8ecb51906b9551d546676379fe42ad34e63",
+    "prediction_raw.npy": "e2ccbccb246666150cbbc64843867b068d8f7547c830c0d35dc5648d7b423cf7"
+  }
+}

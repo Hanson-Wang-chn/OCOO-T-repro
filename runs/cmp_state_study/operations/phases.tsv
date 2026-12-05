@@ -1,0 +1,6 @@
+2026-12-02T20:24:29+08:00	train	start	runs/cmp_state_study/operations/20261202T202429+0800-train.log
+2026-12-02T23:35:50+08:00	train	0	runs/cmp_state_study/operations/20261202T202429+0800-train.log
+2026-12-02T23:35:50+08:00	freeze	start	runs/cmp_state_study/operations/20261202T202429+0800-freeze.log
+2026-12-02T23:37:57+08:00	freeze	0	runs/cmp_state_study/operations/20261202T202429+0800-freeze.log
+2026-12-02T23:37:57+08:00	test	start	runs/cmp_state_study/operations/20261202T202429+0800-test.log
+2026-12-02T23:47:08+08:00	test	0	runs/cmp_state_study/operations/20261202T202429+0800-test.log

@@ -1,0 +1,124 @@
+{
+  "config": {
+    "perturbation_features": "onehot",
+    "seed": 42,
+    "set_size": 64,
+    "sets_per_step": 64,
+    "hidden_dim": 328,
+    "intermediate_dim": 3072,
+    "layers": 8,
+    "heads": 12,
+    "head_dim": 64,
+    "learning_rate": 0.001,
+    "gradient_clip": 10.0,
+    "max_steps": 100000,
+    "validate_every": 2000,
+    "save_every": 2000,
+    "include_control_targets": true,
+    "lr_schedule": "constant",
+    "warmup_steps": 0,
+    "min_lr_ratio": 0.0,
+    "precision": "fp32",
+    "pad_short_eval_sets": true,
+    "eval_max_value": 14.0,
+    "experiment_name": "第六轮无批次条件的 ST-HVG 基线"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "polars": "2.1.0",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "arc-state": "0.11.1",
+    "cell-load": "0.10.4",
+    "geomloss": "0.2.6",
+    "transformers": "4.52.4",
+    "peft": "0.15.2",
+    "lightning": "2.5.5",
+    "pytorch-lightning": "2.5.5",
+    "torchmetrics": "1.8.2",
+    "cell-eval": "0.8.2",
+    "pdex": "0.3.0",
+    "torch": "2.8.0+cu128"
+  },
+  "data": {
+    "labels_sha256": "024cae4e1c7c73f4337a838d0291b4684b601154ceaf98276e442747380f530f",
+    "expression_sha256": "9fdfab26056c7f9b5b024b8206357847aafddfed8b385bfb0d7f349b3cf0596c"
+  },
+  "feature_sha256": "3ee881864f018dee157b410fed7e64966c748e55d71828b6314c34a81898e369",
+  "feature_dim": 2024,
+  "missing_target_indicators": 0,
+  "model": {
+    "trainable_parameters": 34227816,
+    "shared_initialization_sha256": "604e79d447064c3a7b4210f74211298188340bccb2a16e38dbe0573819841d89"
+  },
+  "split_counts": {
+    "train": {
+      "cells": 572545,
+      "targets": 2013,
+      "absent_from_training": 0
+    },
+    "validation": {
+      "cells": 4825,
+      "targets": 60,
+      "absent_from_training": 2
+    },
+    "test": {
+      "cells": 26878,
+      "targets": 380,
+      "absent_from_training": 8
+    }
+  },
+  "control_cells": {
+    "hepg2": 4976,
+    "jurkat": 12013,
+    "k562": 10691,
+    "rpe1": 11485
+  },
+  "training_budget": {
+    "include_control_targets": true,
+    "train_target_cells": 611710,
+    "cells_per_step": 4096,
+    "total_cell_draws": 409600000,
+    "expected_perturbed_cell_draws": 383375181,
+    "expected_epochs": 669.6
+  },
+  "validation_plan": {
+    "floors": [
+      0.0,
+      0.05
+    ],
+    "quality_thresholds": {
+      "min_val_pdcorr": 0.35,
+      "min_val_pds": 0.75,
+      "min_val_pds_each": 0.7,
+      "max_val_mse": 0.02,
+      "max_val_mae": 0.09,
+      "min_val_deover": 0.18,
+      "min_val_deprec": 0.18,
+      "min_val_diragr": 0.7
+    },
+    "allow_validation_shortfall": true,
+    "calibration": {
+      "seed": 4242,
+      "mse_weight": 10.0,
+      "screen_cap": null
+    }
+  },
+  "code_sha256": {
+    "data.py": "fb813441832e0f18795e424cda9e93c5fcce92b4b93830ad7c9bfe26ce209b9b",
+    "distributed.py": "1d733165581b3094f77f4f7f0fe68027823ac52124277fe6850c9e56525e8c35",
+    "evaluate.py": "1964aee62b2e9abac07db009b1e70c6991c1873627eeab466dab3eab2b3c98dc",
+    "postprocess.py": "edfc9e67358398994733d4d28a8862012e9d7beb9fbd3af74c12754bfe4e8a19",
+    "runtime.py": "1401db45c8d2f23540aa74a35db0bec41e50172d79f775f25963b7568cf69140",
+    "state_compare/__init__.py": "a5f4ab966fde802ec3801c9883f300d4b006d3f8930974da411f49459b84ed0b",
+    "state_compare/artifacts.py": "263e465b193dbbc5d6499f344520b022ccccd953ebfa4036b9a2c6c40964e255",
+    "state_compare/data.py": "f99d41e860e5226b727e7f9dbae7b3178ae56190ea998f0c71ccc3a4f26dd796",
+    "state_compare/evaluation.py": "9048c5f2f7b244c53d6ca4b10161464254e2247948406498f5512523e4fc1d53",
+    "state_compare/model.py": "defb4aab01f4387459d5b051cb16bf610688723da32621f9e7a4b2720de40275",
+    "state_compare/protocol.py": "7fe5ed961562670b61ab1cb70b424821daa4b0e4f5d6e67b04ebb87bbf1b54f9",
+    "state_compare/training.py": "46bba2def8f09b7ccd8bb7ef01d1b277e1f78293933fd2387c491287f46aecfe",
+    "scripts/cmp_state.py": "4f83d8f4c97b2b83d78f1211e6f819726b8a0597551694651cca2732449a275e",
+    "pyproject.toml": "6edb54241dd16ab6691b76295f3395cb3d67c036a5139293a890b4cf67d841fb",
+    "cell_eval": "cb5699c420bb425e20f6a73cccf9174a4b2142048b0fe9c252aa11a251f8308f"
+  }
+}

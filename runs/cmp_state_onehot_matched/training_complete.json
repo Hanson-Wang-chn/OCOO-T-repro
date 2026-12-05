@@ -1,0 +1,32 @@
+{
+  "protocol": "f8544167256d770c925d39365b9c6fd1119e425d359294d84f2c8fa122eab158",
+  "step": 100000,
+  "world_size": 4,
+  "best": {
+    "step": 38000,
+    "score": 1.2130397737867853,
+    "val_energy": 0.45186904271443684,
+    "file": "checkpoints/step_38000.pt",
+    "sha256": "5beb9410d8008845d42ae6b751cda35033ea04e2cdb476560389ed75fe1db82a"
+  },
+  "best_val_energy": {
+    "step": 42000,
+    "val_energy": 0.4454633712768555,
+    "score": 1.2064305871736294,
+    "file": "checkpoints/val_energy_step_42000.pt",
+    "sha256": "7b6c677677665f26637ad444510bae6cf2fde7b9c4ae846840687d12d92462cb"
+  },
+  "final_checkpoint": {
+    "step": 100000,
+    "file": "checkpoints/final.pt",
+    "sha256": "e9896cb0f9d70d53f5324f7eef4ab48e195fcf39730eb3af7f595a7424c340cd"
+  },
+  "device": "NVIDIA A100-PCIE-40GB",
+  "precision": "fp32-tf32",
+  "fit_seconds": 3731.96168921981,
+  "trainable_parameters": 34227816,
+  "include_control_targets": true,
+  "train_target_cells": 611710,
+  "total_cell_draws": 409600000,
+  "expected_perturbed_cell_draws": 383375181
+}

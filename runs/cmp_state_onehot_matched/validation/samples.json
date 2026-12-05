@@ -1,0 +1,25 @@
+{
+  "plan": {
+    "protocol": "f8544167256d770c925d39365b9c6fd1119e425d359294d84f2c8fa122eab158",
+    "checkpoint_sha256": "5beb9410d8008845d42ae6b751cda35033ea04e2cdb476560389ed75fe1db82a",
+    "step": 38000,
+    "seed": 4242,
+    "pad_short_eval_sets": true,
+    "eval_max_value": 14.0,
+    "split": "validation"
+  },
+  "raw_stats": {
+    "raw_min": 0.0,
+    "raw_max": 10.28956413269043,
+    "negative_fraction": 0.0,
+    "zero_fraction": 0.3743510880829016,
+    "eval_max_value": 14.0,
+    "above_eval_max_count": 0,
+    "above_eval_max_fraction": 0.0
+  },
+  "sha256": {
+    "indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "basal_indices.npy": "df4d497e0b49b5d33f8e10bd0bdeac3b861547d5d959e8ae24b6154d303c6bc8",
+    "prediction_raw.npy": "4f0038e4cdaa5d20f66039b3d239f744e801f833fde8ba0ae6cc0525051d3bcf"
+  }
+}

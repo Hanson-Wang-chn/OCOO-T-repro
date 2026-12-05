@@ -1,0 +1,9 @@
+{
+  "freeze_sha256": "04a729ce4742614308c57da2c188cd3b81d7e65861f427a848e790d5aa571320",
+  "esm2_vs_onehot_sha256": "e324dfb31504eb7c736d19b0d9b14f4cc6c0363ae3d6e558a2485c9b2293d458",
+  "group_results_sha256": {
+    "A": "7e4c0c834d1e982cd90d8b0f87746654f5cb2b052eb81f9bed6ca62f3ed1cba0",
+    "B": "82d3c7e7236cdeb80e890519a01b80a254d92cd7cd58a45f1c8aa0dc52e2520c",
+    "D": "b5da148ba8fb113ca79b872f841545a8c05437bd0e779aa1fba1dd45df6abee8"
+  }
+}

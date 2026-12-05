@@ -1,0 +1,371 @@
+Output directory /home/dataset-assist-0/whs/ocoo-t/runs/cmp_state_onehot/validation/.floor_0-eebef58_/floor_0 already exists, potential overwrite occurring
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   2%|▏         | 1/61 [00:03<03:40,  3.68s/it]Running parallel differential expression (against reference):   5%|▍         | 3/61 [00:03<00:59,  1.02s/it]Running parallel differential expression (against reference):   8%|▊         | 5/61 [00:04<00:30,  1.85it/s]Running parallel differential expression (against reference):  11%|█▏        | 7/61 [00:04<00:18,  2.87it/s]Running parallel differential expression (against reference):  15%|█▍        | 9/61 [00:04<00:13,  3.99it/s]Running parallel differential expression (against reference):  18%|█▊        | 11/61 [00:04<00:09,  5.17it/s]Running parallel differential expression (against reference):  21%|██▏       | 13/61 [00:04<00:07,  6.32it/s]Running parallel differential expression (against reference):  25%|██▍       | 15/61 [00:04<00:06,  7.37it/s]Running parallel differential expression (against reference):  28%|██▊       | 17/61 [00:05<00:05,  8.27it/s]Running parallel differential expression (against reference):  31%|███       | 19/61 [00:05<00:04,  8.97it/s]Running parallel differential expression (against reference):  34%|███▍      | 21/61 [00:05<00:04,  9.57it/s]Running parallel differential expression (against reference):  38%|███▊      | 23/61 [00:05<00:03,  9.98it/s]Running parallel differential expression (against reference):  41%|████      | 25/61 [00:05<00:03, 10.19it/s]Running parallel differential expression (against reference):  44%|████▍     | 27/61 [00:05<00:03, 10.51it/s]Running parallel differential expression (against reference):  48%|████▊     | 29/61 [00:06<00:02, 10.73it/s]Running parallel differential expression (against reference):  51%|█████     | 31/61 [00:06<00:02, 10.90it/s]Running parallel differential expression (against reference):  54%|█████▍    | 33/61 [00:06<00:02, 11.02it/s]Running parallel differential expression (against reference):  57%|█████▋    | 35/61 [00:06<00:02, 11.08it/s]Running parallel differential expression (against reference):  61%|██████    | 37/61 [00:06<00:02, 11.10it/s]Running parallel differential expression (against reference):  64%|██████▍   | 39/61 [00:07<00:01, 11.17it/s]Running parallel differential expression (against reference):  67%|██████▋   | 41/61 [00:07<00:01, 11.22it/s]Running parallel differential expression (against reference):  70%|███████   | 43/61 [00:07<00:01, 11.25it/s]Running parallel differential expression (against reference):  74%|███████▍  | 45/61 [00:07<00:01, 11.10it/s]Running parallel differential expression (against reference):  77%|███████▋  | 47/61 [00:07<00:01, 10.99it/s]Running parallel differential expression (against reference):  80%|████████  | 49/61 [00:07<00:01, 11.06it/s]Running parallel differential expression (against reference):  84%|████████▎ | 51/61 [00:08<00:00, 11.11it/s]Running parallel differential expression (against reference):  87%|████████▋ | 53/61 [00:08<00:00, 11.12it/s]Running parallel differential expression (against reference):  90%|█████████ | 55/61 [00:08<00:00, 11.14it/s]Running parallel differential expression (against reference):  93%|█████████▎| 57/61 [00:08<00:00, 11.20it/s]Running parallel differential expression (against reference):  97%|█████████▋| 59/61 [00:08<00:00, 11.18it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:08<00:00,  6.82it/s]
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 11.19it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 11.24it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:04, 11.28it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:04, 11.29it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 11.27it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 11.28it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 11.27it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:03, 11.28it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:03, 11.25it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 11.24it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:01<00:03, 11.22it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 11.21it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 11.04it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:02, 11.10it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 11.15it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 11.16it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.21it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 11.19it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 11.22it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 11.22it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 11.26it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:03<00:01, 11.20it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 10.89it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 10.99it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:00, 11.06it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 11.07it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 11.14it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 11.18it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 11.20it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 11.21it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.37it/s]
+Identified 117 infinite log2 fold change values (real)
+Identified 27 infinite log2 fold change values (pred)
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3243.23it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 2348.85it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3595.32it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 73843.38it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78422.64it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 72817.78it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 80145.94it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 73756.81it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 79013.58it/s]
+Output directory /home/dataset-assist-0/whs/ocoo-t/runs/cmp_state_onehot/validation/.floor_0.05-a6o9p8r4/floor_0.05 already exists, potential overwrite occurring
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 11.24it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 11.21it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:04, 11.21it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:04, 11.20it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 11.19it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 11.21it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 11.19it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:04, 11.21it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:03, 11.16it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 11.15it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:01<00:03, 11.12it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 11.12it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 11.02it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:02, 11.08it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 11.11it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 11.13it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.13it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 11.12it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 11.16it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 11.18it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 11.21it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:03<00:01, 11.20it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 10.91it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 10.99it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:00, 11.04it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 11.03it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 11.08it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 11.11it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 11.15it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 11.16it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.31it/s]
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 11.17it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 11.17it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:04, 11.15it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:04, 11.17it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 11.17it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 11.18it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 11.18it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:04, 11.21it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:03, 11.18it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 11.17it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:01<00:03, 11.14it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 11.14it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 11.02it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:02, 11.08it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 11.13it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 11.13it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.17it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 11.13it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 11.15it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 11.18it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 11.20it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:03<00:01, 11.20it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 10.88it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 10.97it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:00, 11.02it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 11.01it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 11.06it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 11.09it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 11.14it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 11.15it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.31it/s]
+Identified 117 infinite log2 fold change values (real)
+Identified 37 infinite log2 fold change values (pred)
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3406.45it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3465.56it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3643.89it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 76748.47it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 77936.90it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 72503.09it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78130.47it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 74565.40it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 79563.15it/s]
+{
+  "protocol": "9fe222a4e029d9c264f86c977bec89f3ca5119635c372a87bf243f8defeb7869",
+  "checkpoint_sha256": "af33738f396b9b2f49b21d9084ed8ec6aca0171857cb9cfea1bd1eb60c9cad96",
+  "step": 66000,
+  "seed": 4242,
+  "pad_short_eval_sets": true,
+  "eval_max_value": 14.0,
+  "raw_stats": {
+    "raw_min": 0.0,
+    "raw_max": 11.040953636169434,
+    "negative_fraction": 0.0,
+    "zero_fraction": 0.5106499481865285,
+    "eval_max_value": 14.0,
+    "above_eval_max_count": 0,
+    "above_eval_max_fraction": 0.0
+  },
+  "sha256": {
+    "samples.json": "1db132ee2addbf9ef45ae380875b1bc5158e23257bef71dd49183cdc512ec503",
+    "floor_0/results.csv": "7e7828f1d42328bc513347e4513e38fcc1b93d140c2ca3b90cc1b6cf5cb51ac1",
+    "floor_0/summary.json": "bde79b7e3f16d558e3d907b4a588314d913e0f17d280267b21aedb6b1bfddb6b",
+    "floor_0/population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "floor_0/real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "floor_0/agg_results.csv": "ea144c60d1b1d0716fa2e413fe41f36725111040fe5c3af8e44cf20237a7ea6c",
+    "floor_0/pred_de.csv": "92b4bf36e7de3c0e67299b31f4cae86ba45175f810c55aa20e4ffd0a935ea3c4",
+    "floor_0/real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1",
+    "floor_0/manifest.json": "7e934611b4cb4c964fd449da1eaa877d0b62bdaf9a8cd896d493fb07ba5dce6d",
+    "floor_0.05/results.csv": "3945ca6df993b0d90d64eed6b3bc2e7f095bba048d0c09b3683c73ac1e8a57a9",
+    "floor_0.05/summary.json": "55ee0f0ae5dec4ee222a1d35188256580fe9d0aeef3389f479bda2ff5d4a3d00",
+    "floor_0.05/population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "floor_0.05/real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "floor_0.05/agg_results.csv": "ccdcc6af3be9e0f8654a47fcab1d031f6e8d6c5900cff883a1848ee943862ddb",
+    "floor_0.05/pred_de.csv": "d5b289de75c3ce634ed869c4f4e6e706f79460ed6ff3f074b1fdcc6a7eaf0baa",
+    "floor_0.05/real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1",
+    "floor_0.05/manifest.json": "c16d70907682cbe25150c25ba51ef85befc5b3a371cdc95e58b43e573f37b77e"
+  },
+  "zero_floor": 0.0,
+  "all_checks_passed": false,
+  "candidates": [
+    {
+      "zero_floor": 0.0,
+      "metrics": {
+        "PDCorr": 0.4542391823614404,
+        "MSE": 0.005649342059041373,
+        "MAE": 0.052082425666352114,
+        "PDS_L1": 0.810277777777778,
+        "PDS_L2": 0.8161111111111112,
+        "PDS_cos": 0.6872222222222223,
+        "DEOver": 0.18816943094091035,
+        "DEPrec": 0.1842248911047753,
+        "DirAgr": 0.8659621441870646
+      },
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": true,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": false,
+        "MSE": true,
+        "MAE": true
+      },
+      "shortfall": 0.018253968253968095,
+      "score": 1.1689494654747303
+    },
+    {
+      "zero_floor": 0.05,
+      "metrics": {
+        "PDCorr": 0.4540805379995921,
+        "MSE": 0.005652643700401919,
+        "MAE": 0.05209894518678387,
+        "PDS_L1": 0.8100000000000002,
+        "PDS_L2": 0.816388888888889,
+        "PDS_cos": 0.6861111111111112,
+        "DEOver": 0.19201142618527198,
+        "DEPrec": 0.18362406523236943,
+        "DirAgr": 0.8662976135493844
+      },
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": true,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": false,
+        "MSE": true,
+        "MAE": true
+      },
+      "shortfall": 0.019841269841269615,
+      "score": 1.1683874343289062
+    }
+  ]
+}
+Output directory /home/dataset-assist-0/whs/ocoo-t/runs/cmp_state_esm2/validation/.floor_0-7hewl901/floor_0 already exists, potential overwrite occurring
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   2%|▏         | 1/61 [00:03<03:43,  3.72s/it]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:03<01:34,  1.61s/it]Running parallel differential expression (against reference):   5%|▍         | 3/61 [00:03<00:53,  1.08it/s]Running parallel differential expression (against reference):   8%|▊         | 5/61 [00:04<00:25,  2.21it/s]Running parallel differential expression (against reference):  11%|█▏        | 7/61 [00:04<00:15,  3.44it/s]Running parallel differential expression (against reference):  15%|█▍        | 9/61 [00:04<00:11,  4.69it/s]Running parallel differential expression (against reference):  18%|█▊        | 11/61 [00:04<00:08,  5.91it/s]Running parallel differential expression (against reference):  21%|██▏       | 13/61 [00:04<00:06,  7.01it/s]Running parallel differential expression (against reference):  25%|██▍       | 15/61 [00:05<00:05,  7.95it/s]Running parallel differential expression (against reference):  28%|██▊       | 17/61 [00:05<00:05,  8.72it/s]Running parallel differential expression (against reference):  31%|███       | 19/61 [00:05<00:04,  9.28it/s]Running parallel differential expression (against reference):  34%|███▍      | 21/61 [00:05<00:04,  9.73it/s]Running parallel differential expression (against reference):  38%|███▊      | 23/61 [00:05<00:03, 10.05it/s]Running parallel differential expression (against reference):  41%|████      | 25/61 [00:05<00:03, 10.16it/s]Running parallel differential expression (against reference):  44%|████▍     | 27/61 [00:06<00:03, 10.41it/s]Running parallel differential expression (against reference):  48%|████▊     | 29/61 [00:06<00:03, 10.59it/s]Running parallel differential expression (against reference):  51%|█████     | 31/61 [00:06<00:02, 10.71it/s]Running parallel differential expression (against reference):  54%|█████▍    | 33/61 [00:06<00:02, 10.81it/s]Running parallel differential expression (against reference):  57%|█████▋    | 35/61 [00:06<00:02, 10.85it/s]Running parallel differential expression (against reference):  61%|██████    | 37/61 [00:07<00:02, 10.88it/s]Running parallel differential expression (against reference):  64%|██████▍   | 39/61 [00:07<00:02, 10.88it/s]Running parallel differential expression (against reference):  67%|██████▋   | 41/61 [00:07<00:01, 10.91it/s]Running parallel differential expression (against reference):  70%|███████   | 43/61 [00:07<00:01, 10.94it/s]Running parallel differential expression (against reference):  74%|███████▍  | 45/61 [00:07<00:01, 10.80it/s]Running parallel differential expression (against reference):  77%|███████▋  | 47/61 [00:07<00:01, 10.72it/s]Running parallel differential expression (against reference):  80%|████████  | 49/61 [00:08<00:01, 10.77it/s]Running parallel differential expression (against reference):  84%|████████▎ | 51/61 [00:08<00:00, 10.82it/s]Running parallel differential expression (against reference):  87%|████████▋ | 53/61 [00:08<00:00, 10.80it/s]Running parallel differential expression (against reference):  90%|█████████ | 55/61 [00:08<00:00, 10.83it/s]Running parallel differential expression (against reference):  93%|█████████▎| 57/61 [00:08<00:00, 10.88it/s]Running parallel differential expression (against reference):  97%|█████████▋| 59/61 [00:09<00:00, 10.92it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:09<00:00,  6.64it/s]
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 10.93it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 10.39it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:05, 10.33it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:05, 10.41it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 10.52it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 10.59it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 10.65it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:04, 10.71it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:04, 10.73it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 10.81it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:02<00:03, 10.85it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 10.86it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 10.83it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:03, 11.00it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 11.13it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 11.21it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.29it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 11.29it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 11.32it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 11.36it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 11.39it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:04<00:01, 11.39it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 11.03it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 11.09it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:00, 11.12it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 11.09it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 11.12it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 11.16it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 11.18it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 11.19it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.19it/s]
+Identified 117 infinite log2 fold change values (real)
+Identified 2 infinite log2 fold change values (pred)
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3348.12it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 2149.22it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3626.83it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 77672.30it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78618.63it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 76121.67it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 79588.31it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78840.30it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 79942.26it/s]
+Output directory /home/dataset-assist-0/whs/ocoo-t/runs/cmp_state_esm2/validation/.floor_0.05-rgrozjne/floor_0.05 already exists, potential overwrite occurring
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 11.15it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 11.15it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:04, 11.17it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:04, 11.17it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 11.16it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 11.17it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 11.17it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:04, 11.18it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:03, 11.15it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 11.13it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:01<00:03, 11.10it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 11.10it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 10.99it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:02, 11.06it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 11.11it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 11.12it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.14it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 11.11it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 11.12it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 11.13it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 11.13it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:03<00:01, 11.12it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 10.68it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 10.25it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:01, 10.48it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 10.60it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 10.74it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 10.83it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 10.94it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 10.99it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.18it/s]
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 11.08it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 11.08it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:04, 11.09it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:04, 11.06it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 11.06it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 11.09it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 11.10it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:04, 11.12it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:03, 11.08it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 11.07it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:01<00:03, 11.03it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 11.05it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 10.93it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:03, 10.99it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 11.06it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 11.05it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.05it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 11.02it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 11.06it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 11.07it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 11.09it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:03<00:01, 11.10it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 10.79it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 10.89it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:01, 10.94it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 10.94it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 11.00it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 11.05it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 11.09it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 11.09it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.22it/s]
+Identified 117 infinite log2 fold change values (real)
+Identified 3 infinite log2 fold change values (pred)
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3374.66it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3437.86it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3570.79it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 76052.66it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78081.99it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 73973.62it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 79187.61it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 73735.20it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 79212.54it/s]
+{
+  "protocol": "de2c86c49e8445df226dc1610cf41a386a9ab79c1ccf8861e087a26a0a0b9c46",
+  "checkpoint_sha256": "282d81ddac17c512ace548ef355ca81dd23a70f9c07455258f44ac66a4294d5c",
+  "step": 28000,
+  "seed": 4242,
+  "pad_short_eval_sets": true,
+  "eval_max_value": 14.0,
+  "raw_stats": {
+    "raw_min": 0.0,
+    "raw_max": 10.54874038696289,
+    "negative_fraction": 0.0,
+    "zero_fraction": 0.3998557512953368,
+    "eval_max_value": 14.0,
+    "above_eval_max_count": 0,
+    "above_eval_max_fraction": 0.0
+  },
+  "sha256": {
+    "samples.json": "b4948b46773f6cb84f4a8cf14763053a6c4639c4fc5211d3b83a847182296f20",
+    "floor_0/results.csv": "7195253a2962f3d5da478f37d778b6c6b66c067ac372df6ad557a13d298b71c3",
+    "floor_0/summary.json": "662a030202749545ac3bed46b74defa065a348a0aabeaa14ed65316128504035",
+    "floor_0/population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "floor_0/real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "floor_0/agg_results.csv": "6deebfadf7716111e73568a856488585bf79801c06053d29df097c300e45dd39",
+    "floor_0/pred_de.csv": "90dc2f6027a58494fb987f67a9182a49a9fa74d2346614f19835806d8161fdc9",
+    "floor_0/real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1",
+    "floor_0/manifest.json": "3209d55ccee56c9367474677febec226b9cc00a42235176599d9d86d2af00599",
+    "floor_0.05/results.csv": "f7c32df37ffa6ddcbda6e52dfda36f9ffa40fa884df17644606bb4e524aebf35",
+    "floor_0.05/summary.json": "80fb655d3efbbcbbba2a34a61ff4681bb72753f475df7a966a5fe72e51d97150",
+    "floor_0.05/population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "floor_0.05/real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "floor_0.05/agg_results.csv": "3bc1bcf6fa3e707f8e929652f95154b29bd8606498d81b4fc1d6dbfcedddebea",
+    "floor_0.05/pred_de.csv": "5503287bfa411feb4771494b5ab1a0e81613d5f63af8846d4f93e1c12492041b",
+    "floor_0.05/real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1",
+    "floor_0.05/manifest.json": "472df6e45a3f3aa2dca5ec23d4e05dcba2814b9714d8cc8df0b8843c09455fbc"
+  },
+  "zero_floor": 0.05,
+  "all_checks_passed": false,
+  "candidates": [
+    {
+      "zero_floor": 0.0,
+      "metrics": {
+        "PDCorr": 0.4227134331905594,
+        "MSE": 0.006171395165923362,
+        "MAE": 0.05287763951346278,
+        "PDS_L1": 0.7522222222222223,
+        "PDS_L2": 0.766388888888889,
+        "PDS_cos": 0.7172222222222222,
+        "DEOver": 0.1770172459720303,
+        "DEPrec": 0.14186720082679513,
+        "DirAgr": 0.8190298078141695
+      },
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": false,
+        "DEOver": false,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "shortfall": 0.23471603630282137,
+      "score": 1.1062772593091037
+    },
+    {
+      "zero_floor": 0.05,
+      "metrics": {
+        "PDCorr": 0.422267543633158,
+        "MSE": 0.0061770359015402695,
+        "MAE": 0.05289872999613484,
+        "PDS_L1": 0.7541666666666667,
+        "PDS_L2": 0.766388888888889,
+        "PDS_cos": 0.7161111111111111,
+        "DEOver": 0.17006943749674838,
+        "DEPrec": 0.1587881280685001,
+        "DirAgr": 0.8199530976001704
+      },
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": false,
+        "DEOver": false,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "shortfall": 0.1789394505634342,
+      "score": 1.106052740173311
+    }
+  ]
+}
+Output directory /home/dataset-assist-0/whs/ocoo-t/runs/cmp_state_onehot_matched/validation/.floor_0-t95ihqxy/floor_0 already exists, potential overwrite occurring
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   2%|▏         | 1/61 [00:03<03:44,  3.74s/it]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:03<01:34,  1.61s/it]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:04<00:37,  1.53it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:04<00:21,  2.58it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:04<00:14,  3.75it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:04<00:10,  4.97it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:04<00:07,  6.17it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:04<00:06,  7.26it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:05<00:05,  8.18it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:05<00:04,  8.89it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:05<00:04,  9.43it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:05<00:03,  9.83it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:05<00:03, 10.16it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:06<00:03, 10.28it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:06<00:03, 10.52it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:06<00:02, 10.70it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:06<00:02, 10.81it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:06<00:02, 10.65it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:06<00:02, 10.50it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:07<00:02, 10.68it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:07<00:01, 10.76it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:07<00:01, 10.85it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:07<00:01, 10.89it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:07<00:01, 10.64it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:08<00:01, 10.76it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:08<00:01, 10.81it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:08<00:00, 10.80it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:08<00:00, 10.82it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:08<00:00, 10.87it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:08<00:00, 10.91it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:09<00:00, 10.93it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:09<00:00,  6.67it/s]
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 11.02it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 11.01it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:04, 11.08it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:04, 11.06it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 11.06it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 11.07it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 11.08it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:04, 11.10it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:03, 11.06it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 11.06it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:01<00:03, 11.03it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 10.99it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 10.83it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:03, 10.91it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 10.95it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 10.99it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.02it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 10.94it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 10.93it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 10.94it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 10.95it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:04<00:01, 10.96it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 10.57it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 10.71it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:01, 10.81it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 10.84it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 10.92it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 10.96it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 11.01it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 11.02it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.14it/s]
+Identified 117 infinite log2 fold change values (real)
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3299.57it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 2329.85it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3609.14it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 74720.38it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 79287.41it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 73843.38it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78865.01it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 73865.05it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78815.61it/s]
+Output directory /home/dataset-assist-0/whs/ocoo-t/runs/cmp_state_onehot_matched/validation/.floor_0.05-6errxla_/floor_0.05 already exists, potential overwrite occurring
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 11.19it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 11.15it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:04, 11.13it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:04, 11.12it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 11.10it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 11.10it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 11.07it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:04, 11.04it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:03, 11.03it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 10.99it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:01<00:03, 10.83it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 10.85it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 10.77it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:03, 10.87it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 10.94it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 10.96it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.00it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 10.99it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 11.02it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 11.05it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 11.09it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:03<00:01, 11.08it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 10.77it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 10.84it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:01, 10.88it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 10.88it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 10.92it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 10.96it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 11.00it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 11.01it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.16it/s]
+Running parallel differential expression (against reference):   0%|          | 0/61 [00:00<?, ?it/s]Running parallel differential expression (against reference):   3%|▎         | 2/61 [00:00<00:05, 11.10it/s]Running parallel differential expression (against reference):   7%|▋         | 4/61 [00:00<00:05, 11.14it/s]Running parallel differential expression (against reference):  10%|▉         | 6/61 [00:00<00:04, 11.11it/s]Running parallel differential expression (against reference):  13%|█▎        | 8/61 [00:00<00:04, 11.08it/s]Running parallel differential expression (against reference):  16%|█▋        | 10/61 [00:00<00:04, 11.04it/s]Running parallel differential expression (against reference):  20%|█▉        | 12/61 [00:01<00:04, 11.05it/s]Running parallel differential expression (against reference):  23%|██▎       | 14/61 [00:01<00:04, 11.06it/s]Running parallel differential expression (against reference):  26%|██▌       | 16/61 [00:01<00:04, 11.08it/s]Running parallel differential expression (against reference):  30%|██▉       | 18/61 [00:01<00:03, 10.95it/s]Running parallel differential expression (against reference):  33%|███▎      | 20/61 [00:01<00:03, 10.94it/s]Running parallel differential expression (against reference):  36%|███▌      | 22/61 [00:01<00:03, 10.93it/s]Running parallel differential expression (against reference):  39%|███▉      | 24/61 [00:02<00:03, 10.95it/s]Running parallel differential expression (against reference):  43%|████▎     | 26/61 [00:02<00:03, 10.85it/s]Running parallel differential expression (against reference):  46%|████▌     | 28/61 [00:02<00:03, 10.93it/s]Running parallel differential expression (against reference):  49%|████▉     | 30/61 [00:02<00:02, 11.00it/s]Running parallel differential expression (against reference):  52%|█████▏    | 32/61 [00:02<00:02, 11.00it/s]Running parallel differential expression (against reference):  56%|█████▌    | 34/61 [00:03<00:02, 11.01it/s]Running parallel differential expression (against reference):  59%|█████▉    | 36/61 [00:03<00:02, 10.98it/s]Running parallel differential expression (against reference):  62%|██████▏   | 38/61 [00:03<00:02, 10.98it/s]Running parallel differential expression (against reference):  66%|██████▌   | 40/61 [00:03<00:01, 11.02it/s]Running parallel differential expression (against reference):  69%|██████▉   | 42/61 [00:03<00:01, 11.04it/s]Running parallel differential expression (against reference):  72%|███████▏  | 44/61 [00:03<00:01, 11.03it/s]Running parallel differential expression (against reference):  75%|███████▌  | 46/61 [00:04<00:01, 10.74it/s]Running parallel differential expression (against reference):  79%|███████▊  | 48/61 [00:04<00:01, 10.86it/s]Running parallel differential expression (against reference):  82%|████████▏ | 50/61 [00:04<00:01, 10.91it/s]Running parallel differential expression (against reference):  85%|████████▌ | 52/61 [00:04<00:00, 10.92it/s]Running parallel differential expression (against reference):  89%|████████▊ | 54/61 [00:04<00:00, 10.93it/s]Running parallel differential expression (against reference):  92%|█████████▏| 56/61 [00:05<00:00, 10.97it/s]Running parallel differential expression (against reference):  95%|█████████▌| 58/61 [00:05<00:00, 11.01it/s]Running parallel differential expression (against reference):  98%|█████████▊| 60/61 [00:05<00:00, 10.99it/s]Running parallel differential expression (against reference): 100%|██████████| 61/61 [00:05<00:00, 11.16it/s]
+Identified 117 infinite log2 fold change values (real)
+Identified 2 infinite log2 fold change values (pred)
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3472.63it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3448.60it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 3600.52it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 73412.56it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 76678.32it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 72357.17it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78106.22it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 72377.98it/s]
+Iterating over perturbations...:   0%|          | 0/60 [00:00<?, ?it/s]Iterating over perturbations...: 100%|██████████| 60/60 [00:00<00:00, 78520.51it/s]
+{
+  "protocol": "f8544167256d770c925d39365b9c6fd1119e425d359294d84f2c8fa122eab158",
+  "checkpoint_sha256": "5beb9410d8008845d42ae6b751cda35033ea04e2cdb476560389ed75fe1db82a",
+  "step": 38000,
+  "seed": 4242,
+  "pad_short_eval_sets": true,
+  "eval_max_value": 14.0,
+  "raw_stats": {
+    "raw_min": 0.0,
+    "raw_max": 10.28956413269043,
+    "negative_fraction": 0.0,
+    "zero_fraction": 0.3743510880829016,
+    "eval_max_value": 14.0,
+    "above_eval_max_count": 0,
+    "above_eval_max_fraction": 0.0
+  },
+  "sha256": {
+    "samples.json": "0cd8ef4871fe3367a23f290125108cc7f71675b6b5379549f139f3e7fb856fb0",
+    "floor_0/results.csv": "4925c7e81812efe2a9b188e46916d29c3ac8c43e1111853687659bbecaa8a670",
+    "floor_0/summary.json": "15fb665d0e9aeaee30ca65433db3989b2924f9c0a7f2a3688dc0cc138a05ff53",
+    "floor_0/population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "floor_0/real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "floor_0/agg_results.csv": "9a2223c88856d5c735f47160760a96d06893466caef3a8cb4dee08fc44cec945",
+    "floor_0/pred_de.csv": "335f513b95f91b1137d7c8f018f5315159eb0456ac37dcb579bb4ae15608423e",
+    "floor_0/real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1",
+    "floor_0/manifest.json": "9fd6ed76f1b42245d6dde191a860ceda81f87341f834a31677caa3ecbdd5c88f",
+    "floor_0.05/results.csv": "250c59a739675a5cc965e05cf20c632a68a2fa56b3d349f20a144b0c9f8b52fb",
+    "floor_0.05/summary.json": "f424769675292513dd7cc516975679fc4ff46c9d038661614d289ac9a616a261",
+    "floor_0.05/population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "floor_0.05/real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "floor_0.05/agg_results.csv": "ab46cdb0cf869991f7d628df424bf9656824e159eaeab1a0e05a1cb2d3cefbf6",
+    "floor_0.05/pred_de.csv": "90f4b31bf3ad8d6e5728b62b5c3eda42ddc3dc8555f3922cbf040fa63d4a0936",
+    "floor_0.05/real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1",
+    "floor_0.05/manifest.json": "0ce643cdcc5d8000bca8a79addc8b1035319588e49623aa0331d55adaaa576ac"
+  },
+  "zero_floor": 0.05,
+  "all_checks_passed": false,
+  "candidates": [
+    {
+      "zero_floor": 0.0,
+      "metrics": {
+        "PDCorr": 0.4725615553247432,
+        "MSE": 0.005572548524166147,
+        "MAE": 0.05089280471826593,
+        "PDS_L1": 0.8136111111111111,
+        "PDS_L2": 0.8347222222222223,
+        "PDS_cos": 0.7402777777777777,
+        "DEOver": 0.21326351860386733,
+        "DEPrec": 0.13446260529758156,
+        "DirAgr": 0.872120420405936
+      },
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "shortfall": 0.2529855261245469,
+      "score": 1.2130397737867853
+    },
+    {
+      "zero_floor": 0.05,
+      "metrics": {
+        "PDCorr": 0.47210806611304484,
+        "MSE": 0.005575912891072221,
+        "MAE": 0.050887911673635246,
+        "PDS_L1": 0.8144444444444443,
+        "PDS_L2": 0.8352777777777779,
+        "PDS_cos": 0.7408333333333332,
+        "DEOver": 0.20487888187138723,
+        "DEPrec": 0.1665871370712645,
+        "DirAgr": 0.8657912149999193
+      },
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": true,
+        "DEOver": true,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "shortfall": 0.07451590515964168,
+      "score": 1.2132007890541745
+    }
+  ]
+}

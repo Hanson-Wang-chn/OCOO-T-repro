@@ -1,0 +1,2 @@
+/runs/cmp_state_*/**/prediction_raw.npy filter=lfs diff=lfs merge=lfs -text
+/runs/cmp_state_*/test/floor_*/*_de.csv filter=lfs diff=lfs merge=lfs -text

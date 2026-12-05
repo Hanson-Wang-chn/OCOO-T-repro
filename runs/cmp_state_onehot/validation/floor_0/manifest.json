@@ -1,0 +1,14 @@
+{
+  "samples_sha256": "1db132ee2addbf9ef45ae380875b1bc5158e23257bef71dd49183cdc512ec503",
+  "zero_floor": 0.0,
+  "eval_max_value": 14.0,
+  "sha256": {
+    "results.csv": "7e7828f1d42328bc513347e4513e38fcc1b93d140c2ca3b90cc1b6cf5cb51ac1",
+    "summary.json": "bde79b7e3f16d558e3d907b4a588314d913e0f17d280267b21aedb6b1bfddb6b",
+    "population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "agg_results.csv": "ea144c60d1b1d0716fa2e413fe41f36725111040fe5c3af8e44cf20237a7ea6c",
+    "pred_de.csv": "92b4bf36e7de3c0e67299b31f4cae86ba45175f810c55aa20e4ffd0a935ea3c4",
+    "real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1"
+  }
+}

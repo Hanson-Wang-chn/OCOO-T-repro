@@ -1,0 +1,96 @@
+{
+  "protocol": "de2c86c49e8445df226dc1610cf41a386a9ab79c1ccf8861e087a26a0a0b9c46",
+  "checkpoint_sha256": "282d81ddac17c512ace548ef355ca81dd23a70f9c07455258f44ac66a4294d5c",
+  "step": 28000,
+  "seed": 4242,
+  "pad_short_eval_sets": true,
+  "eval_max_value": 14.0,
+  "raw_stats": {
+    "raw_min": 0.0,
+    "raw_max": 10.54874038696289,
+    "negative_fraction": 0.0,
+    "zero_fraction": 0.3998557512953368,
+    "eval_max_value": 14.0,
+    "above_eval_max_count": 0,
+    "above_eval_max_fraction": 0.0
+  },
+  "sha256": {
+    "samples.json": "b4948b46773f6cb84f4a8cf14763053a6c4639c4fc5211d3b83a847182296f20",
+    "floor_0/results.csv": "7195253a2962f3d5da478f37d778b6c6b66c067ac372df6ad557a13d298b71c3",
+    "floor_0/summary.json": "662a030202749545ac3bed46b74defa065a348a0aabeaa14ed65316128504035",
+    "floor_0/population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "floor_0/real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "floor_0/agg_results.csv": "6deebfadf7716111e73568a856488585bf79801c06053d29df097c300e45dd39",
+    "floor_0/pred_de.csv": "90dc2f6027a58494fb987f67a9182a49a9fa74d2346614f19835806d8161fdc9",
+    "floor_0/real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1",
+    "floor_0/manifest.json": "3209d55ccee56c9367474677febec226b9cc00a42235176599d9d86d2af00599",
+    "floor_0.05/results.csv": "f7c32df37ffa6ddcbda6e52dfda36f9ffa40fa884df17644606bb4e524aebf35",
+    "floor_0.05/summary.json": "80fb655d3efbbcbbba2a34a61ff4681bb72753f475df7a966a5fe72e51d97150",
+    "floor_0.05/population_counts.json": "602b92bec13d976073757265a809df725a56c503ae4af969de3d11d38c921579",
+    "floor_0.05/real_indices.npy": "520ec1ef8f7e6151848952be337a362b5e367470301a1c078b1d8d77f26e6fb2",
+    "floor_0.05/agg_results.csv": "3bc1bcf6fa3e707f8e929652f95154b29bd8606498d81b4fc1d6dbfcedddebea",
+    "floor_0.05/pred_de.csv": "5503287bfa411feb4771494b5ab1a0e81613d5f63af8846d4f93e1c12492041b",
+    "floor_0.05/real_de.csv": "03c3a14fb2365d090e2cce7f26b42ed128691ebb33811f6c05ad9aa2c504e4b1",
+    "floor_0.05/manifest.json": "472df6e45a3f3aa2dca5ec23d4e05dcba2814b9714d8cc8df0b8843c09455fbc"
+  },
+  "zero_floor": 0.05,
+  "all_checks_passed": false,
+  "candidates": [
+    {
+      "zero_floor": 0.0,
+      "metrics": {
+        "PDCorr": 0.4227134331905594,
+        "MSE": 0.006171395165923362,
+        "MAE": 0.05287763951346278,
+        "PDS_L1": 0.7522222222222223,
+        "PDS_L2": 0.766388888888889,
+        "PDS_cos": 0.7172222222222222,
+        "DEOver": 0.1770172459720303,
+        "DEPrec": 0.14186720082679513,
+        "DirAgr": 0.8190298078141695
+      },
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": false,
+        "DEOver": false,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "shortfall": 0.23471603630282137,
+      "score": 1.1062772593091037
+    },
+    {
+      "zero_floor": 0.05,
+      "metrics": {
+        "PDCorr": 0.422267543633158,
+        "MSE": 0.0061770359015402695,
+        "MAE": 0.05289872999613484,
+        "PDS_L1": 0.7541666666666667,
+        "PDS_L2": 0.766388888888889,
+        "PDS_cos": 0.7161111111111111,
+        "DEOver": 0.17006943749674838,
+        "DEPrec": 0.1587881280685001,
+        "DirAgr": 0.8199530976001704
+      },
+      "checks": {
+        "PDCorr": true,
+        "mean_PDS": false,
+        "DEOver": false,
+        "DEPrec": false,
+        "DirAgr": true,
+        "PDS_L1": true,
+        "PDS_L2": true,
+        "PDS_cos": true,
+        "MSE": true,
+        "MAE": true
+      },
+      "shortfall": 0.1789394505634342,
+      "score": 1.106052740173311
+    }
+  ]
+}

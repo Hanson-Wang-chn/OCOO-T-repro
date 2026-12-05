@@ -1,0 +1,111 @@
+{
+  "design": {
+    "groups": {
+      "A": {
+        "directory": "cmp_state_onehot",
+        "config": {
+          "perturbation_features": "onehot",
+          "seed": 42,
+          "set_size": 64,
+          "sets_per_step": 64,
+          "hidden_dim": 328,
+          "intermediate_dim": 3072,
+          "layers": 8,
+          "heads": 12,
+          "head_dim": 64,
+          "learning_rate": 0.001,
+          "gradient_clip": 10.0,
+          "max_steps": 100000,
+          "validate_every": 2000,
+          "save_every": 2000,
+          "include_control_targets": true,
+          "lr_schedule": "constant",
+          "warmup_steps": 0,
+          "min_lr_ratio": 0.0,
+          "precision": "fp32",
+          "pad_short_eval_sets": true,
+          "eval_max_value": 14.0,
+          "experiment_name": "第六轮无批次条件的 ST-HVG 基线"
+        }
+      },
+      "B": {
+        "directory": "cmp_state_esm2",
+        "config": {
+          "perturbation_features": "esm2",
+          "seed": 42,
+          "set_size": 64,
+          "sets_per_step": 64,
+          "hidden_dim": 328,
+          "intermediate_dim": 3072,
+          "layers": 8,
+          "heads": 12,
+          "head_dim": 64,
+          "learning_rate": 0.0001,
+          "gradient_clip": 10.0,
+          "max_steps": 100000,
+          "validate_every": 2000,
+          "save_every": 2000,
+          "include_control_targets": true,
+          "lr_schedule": "cosine",
+          "warmup_steps": 2000,
+          "min_lr_ratio": 0.05,
+          "precision": "fp32",
+          "pad_short_eval_sets": true,
+          "eval_max_value": 14.0,
+          "experiment_name": "共享第六轮 ESM2 扰动先验的 ST-HVG"
+        }
+      },
+      "D": {
+        "directory": "cmp_state_onehot_matched",
+        "config": {
+          "perturbation_features": "onehot",
+          "seed": 42,
+          "set_size": 64,
+          "sets_per_step": 64,
+          "hidden_dim": 328,
+          "intermediate_dim": 3072,
+          "layers": 8,
+          "heads": 12,
+          "head_dim": 64,
+          "learning_rate": 0.0001,
+          "gradient_clip": 10.0,
+          "max_steps": 100000,
+          "validate_every": 2000,
+          "save_every": 2000,
+          "include_control_targets": true,
+          "lr_schedule": "cosine",
+          "warmup_steps": 2000,
+          "min_lr_ratio": 0.05,
+          "precision": "fp32",
+          "pad_short_eval_sets": true,
+          "eval_max_value": 14.0,
+          "experiment_name": "与 ESM2 组同调度的 one-hot ST-HVG"
+        }
+      }
+    },
+    "primary_encoding_contrast": "B-D, clamp0",
+    "round6_reference_sha256": {
+      "selected": "6bff15372df46470091821e99dff8e3235b6948a52611cfe853306ee556cc53e",
+      "clamp0": "07c6736eeecc917560d03eead978542803af4fa025d9a1cf63f1ce2dc2bf0d9c"
+    },
+    "study_script_sha256": "6620804757ed9282fa854d660257484c2beb63c88a6c199c026e337ec3143ab7",
+    "training_workers": 4
+  },
+  "selections": {
+    "A": {
+      "protocol_sha256": "9fe222a4e029d9c264f86c977bec89f3ca5119635c372a87bf243f8defeb7869",
+      "training_sha256": "991c6dffdbce2bbc3ad588040b70ad11aca0cb1e3c532550de166fd722406f15",
+      "selection_sha256": "92d95e701778598caf44aaeff72fa4533b1a3215ab278acaa735fbc778930593"
+    },
+    "B": {
+      "protocol_sha256": "de2c86c49e8445df226dc1610cf41a386a9ab79c1ccf8861e087a26a0a0b9c46",
+      "training_sha256": "c7549984904203ef14ce106d5d1a034e0a1929279089fea1dc57a6f752c512ef",
+      "selection_sha256": "8590345cb109a3734886a7b1f04b8a062ba11fdb2647e5652369a8b24da35388"
+    },
+    "D": {
+      "protocol_sha256": "f8544167256d770c925d39365b9c6fd1119e425d359294d84f2c8fa122eab158",
+      "training_sha256": "9623b295de21c3f7538867d996d9a8cf125d14a1b7c0a923114892b974f925ca",
+      "selection_sha256": "995ed8da3ea08f7dcb803eb0760513b7c3707d4b097965e05fd862b6d8d441e3"
+    }
+  }
+}

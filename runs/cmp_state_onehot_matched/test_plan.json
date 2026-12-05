@@ -1,0 +1,19 @@
+{
+  "protocol": "f8544167256d770c925d39365b9c6fd1119e425d359294d84f2c8fa122eab158",
+  "checkpoint_sha256": "5beb9410d8008845d42ae6b751cda35033ea04e2cdb476560389ed75fe1db82a",
+  "step": 38000,
+  "seed": 4242,
+  "pad_short_eval_sets": true,
+  "eval_max_value": 14.0,
+  "split": "test",
+  "zero_floor": 0.05,
+  "floors": [
+    0.0,
+    0.05
+  ],
+  "selection_sha256": "995ed8da3ea08f7dcb803eb0760513b7c3707d4b097965e05fd862b6d8d441e3",
+  "reference_sha256": {
+    "selected": "6bff15372df46470091821e99dff8e3235b6948a52611cfe853306ee556cc53e",
+    "clamp0": "07c6736eeecc917560d03eead978542803af4fa025d9a1cf63f1ce2dc2bf0d9c"
+  }
+}
